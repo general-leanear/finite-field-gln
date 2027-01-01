@@ -1,0 +1,12 @@
+module
+
+public import FiniteGeneralLinear.ParabolicInduction.Branching.CuspidalBranchingContributions
+public import FiniteGeneralLinear.ParabolicInduction.Branching.CuspidalBranchingCoordinates
+public import FiniteGeneralLinear.ParabolicInduction.Branching.CuspidalBranchingCrossed
+public import FiniteGeneralLinear.ParabolicInduction.Branching.CuspidalBranchingDuality
+public import FiniteGeneralLinear.ParabolicInduction.Branching.CuspidalBranchingIdentity
+public import FiniteGeneralLinear.ParabolicInduction.Branching.CuspidalBranchingStep
+public import FiniteGeneralLinear.ParabolicInduction.Branching.CuspidalBranchingTables
+public import FiniteGeneralLinear.ParabolicInduction.Branching.CuspidalBranchingTerminal
+
+/-! # Branching -/

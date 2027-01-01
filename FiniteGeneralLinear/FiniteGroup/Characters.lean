@@ -1,0 +1,17 @@
+module
+
+public import FiniteGeneralLinear.FiniteGroup.Characters.CharacterDecomposition
+public import FiniteGeneralLinear.FiniteGroup.Characters.CharacterEquivalence
+public import FiniteGeneralLinear.FiniteGroup.Characters.CharacterNorm
+public import FiniteGeneralLinear.FiniteGroup.Characters.ClassSum
+public import FiniteGeneralLinear.FiniteGroup.Characters.ClassSumConvolution
+public import FiniteGeneralLinear.FiniteGroup.Characters.ClassSumInduction
+public import FiniteGeneralLinear.FiniteGroup.Characters.ClassSumJacquet
+public import FiniteGeneralLinear.FiniteGroup.Characters.ClassSumTensor
+public import FiniteGeneralLinear.FiniteGroup.Characters.ComplexCharacters
+public import FiniteGeneralLinear.FiniteGroup.Characters.IrreducibleCharacters
+public import FiniteGeneralLinear.FiniteGroup.Characters.MatrixCoefficientOrthogonality
+public import FiniteGeneralLinear.FiniteGroup.Characters.RegularCharacter
+public import FiniteGeneralLinear.FiniteGroup.Characters.ShiftedOrthogonality
+
+/-! # Characters -/

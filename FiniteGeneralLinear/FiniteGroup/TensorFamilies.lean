@@ -1,0 +1,18 @@
+module
+
+public import FiniteGeneralLinear.FiniteGroup.TensorFamilies.TensorFamilyCharacters
+public import FiniteGeneralLinear.FiniteGroup.TensorFamilies.TensorFamilyFixedVectors
+public import FiniteGeneralLinear.FiniteGroup.TensorFamilies.TensorFamilyFunctionals
+public import FiniteGeneralLinear.FiniteGroup.TensorFamilies.TensorFamilyInductionCoordinates
+public import FiniteGeneralLinear.FiniteGroup.TensorFamilies.TensorFamilyIrreducible
+public import FiniteGeneralLinear.FiniteGroup.TensorFamilies.TensorFamilyIrreducibles
+public import FiniteGeneralLinear.FiniteGroup.TensorFamilies.TensorFamilyOrthogonality
+public import FiniteGeneralLinear.FiniteGroup.TensorFamilies.TensorFamilyPair
+public import FiniteGeneralLinear.FiniteGroup.TensorFamilies.TensorFamilyRegroup
+public import FiniteGeneralLinear.FiniteGroup.TensorFamilies.TensorFamilyScalarComplement
+public import FiniteGeneralLinear.FiniteGroup.TensorFamilies.TensorFamilySingleSubquotient
+public import FiniteGeneralLinear.FiniteGroup.TensorFamilies.TensorFamilySplit
+public import FiniteGeneralLinear.FiniteGroup.TensorFamilies.TensorFamilySubset
+public import FiniteGeneralLinear.FiniteGroup.TensorFamilies.TensorFamilySums
+
+/-! # Tensor Families -/

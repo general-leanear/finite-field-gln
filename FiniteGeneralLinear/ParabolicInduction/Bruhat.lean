@@ -1,0 +1,18 @@
+module
+
+public import FiniteGeneralLinear.ParabolicInduction.Bruhat.BinaryMargins
+public import FiniteGeneralLinear.ParabolicInduction.Bruhat.BorelBruhat
+public import FiniteGeneralLinear.ParabolicInduction.Bruhat.BruhatElimination
+public import FiniteGeneralLinear.ParabolicInduction.Bruhat.BruhatFlagCoordinates
+public import FiniteGeneralLinear.ParabolicInduction.Bruhat.BruhatUniqueness
+public import FiniteGeneralLinear.ParabolicInduction.Bruhat.DiagonalParameterMatrix
+public import FiniteGeneralLinear.ParabolicInduction.Bruhat.FerrersMatrices
+public import FiniteGeneralLinear.ParabolicInduction.Bruhat.MatrixSwitches
+public import FiniteGeneralLinear.ParabolicInduction.Bruhat.NormalizedBruhatFlagCoordinates
+public import FiniteGeneralLinear.ParabolicInduction.Bruhat.ParameterMatrices
+public import FiniteGeneralLinear.ParabolicInduction.Bruhat.ParameterMatrixOrder
+public import FiniteGeneralLinear.ParabolicInduction.Bruhat.PermutationDoubleCosets
+public import FiniteGeneralLinear.ParabolicInduction.Bruhat.PermutationParameters
+public import FiniteGeneralLinear.ParabolicInduction.Bruhat.ZeroOneCounting
+
+/-! # Bruhat -/

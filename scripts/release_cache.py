@@ -1,0 +1,192 @@
+#!/usr/bin/env python3
+"""Prepare and publish the checked Linux Lake caches for the initial release."""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import platform
+import re
+import shutil
+import subprocess
+import tempfile
+import tomllib
+
+ROOT = Path(__file__).resolve().parents[1]
+TARGET = 'x86_64-unknown-linux-gnu'
+
+
+def run(*args: str, capture: bool = False) -> str:
+    result = subprocess.run(args, cwd=ROOT, check=True, text=True,
+                            stdout=subprocess.PIPE if capture else None)
+    return result.stdout.strip() if capture else ''
+
+
+def digest(path: Path) -> str:
+    with path.open('rb') as source:
+        return hashlib.file_digest(source, 'sha256').hexdigest()
+
+
+def package_builds() -> list[tuple[str, Path]]:
+    config = tomllib.loads((ROOT / 'lakefile.toml').read_text())
+    result = [(config['name'], ROOT)]
+    for requirement in config.get('require', []):
+        if 'path' not in requirement:
+            continue
+        path = (ROOT / requirement['path']).resolve()
+        if not path.is_relative_to(ROOT):
+            raise ValueError('Release caches require vendored dependencies inside the repository')
+        result.append((requirement['name'], path))
+    return result
+
+
+def checked_release_tag() -> str:
+    config = tomllib.loads((ROOT / 'lakefile.toml').read_text())
+    version = config['version']
+    if not re.fullmatch(r'\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?', version):
+        raise ValueError('The package version is not a release version')
+    commit = run('git', 'rev-parse', 'HEAD', capture=True)
+    if run('git', 'status', '--porcelain', '--untracked-files=normal', capture=True):
+        raise ValueError('Release caches require a clean source tree')
+    if run('git', 'rev-list', '--count', 'HEAD', capture=True) != '2':
+        raise ValueError('The initial cache must preserve the GitHub init and add one source init commit')
+    expected = os.environ.get('GITHUB_SHA', commit)
+    if commit != expected:
+        raise ValueError('The checked-out commit differs from the workflow commit')
+    return 'v' + version
+
+
+def prepare() -> None:
+    tag = checked_release_tag()
+    compiler = run('lake', 'env', 'lean', '--version', capture=True)
+    if platform.system() != 'Linux' or TARGET not in compiler:
+        raise ValueError('Initial public caches target Linux x86-64')
+    output = ROOT / '.lake' / 'release-cache'
+    output.mkdir(parents=True, exist_ok=True)
+    builds = package_builds()
+    archives = []
+    for name, path in builds:
+        build = path / '.lake' / 'build'
+        if not (build / 'lib' / 'lean').is_dir():
+            raise ValueError(f'Missing compiled library for {name}; run scripts/check.sh first')
+        archive = output / f'{name}-{TARGET}.tar.gz'
+        if path == ROOT:
+            run('lake', 'pack', str(archive))
+        else:
+            run('tar', '-czf', str(archive), '-C', str(build), '.')
+        archives.append(archive)
+
+    # Test the archives with all original project and vendor outputs set aside.
+    # Keep dependency outputs, and use --no-build to reject any source rebuild.
+    with tempfile.TemporaryDirectory(prefix='release-restore-', dir=ROOT / '.lake') as temporary:
+        backups = []
+        try:
+            for (name, path), archive in zip(builds, archives, strict=True):
+                build = path / '.lake' / 'build'
+                backup = Path(temporary) / name
+                shutil.move(build, backup)
+                backups.append((build, backup))
+                if path == ROOT:
+                    run('lake', 'unpack', str(archive))
+                else:
+                    build.mkdir(parents=True)
+                    run('tar', '-xzf', str(archive), '-C', str(build))
+            run('lake', '--no-build', 'build')
+            with tempfile.TemporaryDirectory(prefix='release-import-') as imports:
+                driver = Path(imports) / 'Main.lean'
+                driver.write_text(f'import {builds[0][0]}\n')
+                run('lake', 'env', 'lean', str(driver))
+        finally:
+            for build, backup in reversed(backups):
+                if build.exists():
+                    shutil.rmtree(build)
+                shutil.move(backup, build)
+
+    manifest = ROOT / 'lake-manifest.json'
+    metadata = {
+        'schema': 1,
+        'commit': run('git', 'rev-parse', 'HEAD', capture=True),
+        'tree': run('git', 'rev-parse', 'HEAD^{tree}', capture=True),
+        'tag': tag,
+        'package': builds[0][0],
+        'toolchain': (ROOT / 'lean-toolchain').read_text().strip(),
+        'compiler': compiler,
+        'target': TARGET,
+        'manifest_sha256': digest(manifest),
+        'dependencies': json.loads(manifest.read_text())['packages'],
+        'archives': {archive.name: digest(archive) for archive in archives},
+        'restore_check': 'lake --no-build build; lake env lean (full library import)',
+    }
+    metadata_file = output / 'build-metadata.json'
+    metadata_file.write_text(json.dumps(metadata, indent=2) + '\n')
+    files = archives + [metadata_file]
+    (output / 'SHA256SUMS').write_text(''.join(
+        f'{digest(path)}  {path.name}\n' for path in files))
+    print(f'Prepared and restored {len(archives)} checked Lake archive(s) for {tag}.')
+
+
+def release_commit(refs: str, tag: str) -> str | None:
+    parsed = dict(reversed(line.split(maxsplit=1)) for line in refs.splitlines() if line.strip())
+    return parsed.get(f'refs/tags/{tag}^{{}}', parsed.get(f'refs/tags/{tag}'))
+
+
+def publish() -> None:
+    tag = checked_release_tag()
+    if os.environ.get('GITHUB_REF') != 'refs/heads/main':
+        raise ValueError('Initial caches may only be published from main')
+    commit = run('git', 'rev-parse', 'HEAD', capture=True)
+    output = ROOT / '.lake' / 'release-cache'
+    metadata_file = output / 'build-metadata.json'
+    metadata = json.loads(metadata_file.read_text())
+    if metadata['commit'] != commit or metadata['tag'] != tag:
+        raise ValueError('Prepared caches belong to a different commit or release')
+    if metadata['manifest_sha256'] != digest(ROOT / 'lake-manifest.json'):
+        raise ValueError('Dependency manifest changed after preparing caches')
+    for name, checksum in metadata['archives'].items():
+        if Path(name).name != name or digest(output / name) != checksum:
+            raise ValueError(f'Archive checksum mismatch: {name}')
+    refs = run('git', 'ls-remote', '--tags', 'origin', f'refs/tags/{tag}',
+               f'refs/tags/{tag}^{{}}', capture=True)
+    existing = release_commit(refs, tag)
+    if existing is not None and existing != commit:
+        raise ValueError(f'{tag} already identifies another commit; refusing to replace it')
+    repository = os.environ['GITHUB_REPOSITORY']
+    if not re.fullmatch(r'[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+', repository):
+        raise ValueError('Invalid GitHub repository name')
+    exists = subprocess.run(['gh', 'release', 'view', tag, '--repo', repository],
+                            cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    if exists.returncode != 0:
+        notes = output / 'release-notes.md'
+        notes.write_text(
+            f'Initial {metadata["package"]} release at `{commit}`.\n\n'
+            f'Lake build caches target `{TARGET}` with `{metadata["toolchain"]}`. '
+            'The source checks, full build, declaration audit and documentation '
+            'examples passed before packaging. Archive restoration passed with '
+            '`lake --no-build build` and a full-library import.\n\n'
+            'Checksums and exact dependency revisions are included in '
+            '`SHA256SUMS` and `build-metadata.json`.\n')
+        run('gh', 'release', 'create', tag, '--repo', repository,
+            '--target', commit, '--title', tag, '--notes-file', str(notes))
+    files = [output / name for name in metadata['archives']]
+    files += [metadata_file, output / 'SHA256SUMS']
+    run('gh', 'release', 'upload', tag, '--repo', repository, '--clobber',
+        *(str(path) for path in files))
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('action', choices=['check', 'prepare', 'publish'])
+    args = parser.parse_args()
+    if args.action == 'check':
+        print('Checked initial release:', checked_release_tag())
+    elif args.action == 'prepare':
+        prepare()
+    else:
+        publish()
+
+
+if __name__ == '__main__':
+    main()

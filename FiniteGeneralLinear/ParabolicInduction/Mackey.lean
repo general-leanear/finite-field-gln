@@ -1,0 +1,23 @@
+module
+
+public import FiniteGeneralLinear.ParabolicInduction.Mackey.CellMultiplicity
+public import FiniteGeneralLinear.ParabolicInduction.Mackey.CoinductionCellLevi
+public import FiniteGeneralLinear.ParabolicInduction.Mackey.ColumnParabolics
+public import FiniteGeneralLinear.ParabolicInduction.Mackey.CuspidalCells
+public import FiniteGeneralLinear.ParabolicInduction.Mackey.IntersectionRetractions
+public import FiniteGeneralLinear.ParabolicInduction.Mackey.MackeyJacquet
+public import FiniteGeneralLinear.ParabolicInduction.Mackey.MatchingCellGroups
+public import FiniteGeneralLinear.ParabolicInduction.Mackey.MatchingJacquet
+public import FiniteGeneralLinear.ParabolicInduction.Mackey.MatchingMatrices
+public import FiniteGeneralLinear.ParabolicInduction.Mackey.ParabolicIntersections
+public import FiniteGeneralLinear.ParabolicInduction.Mackey.ParabolicMackey
+public import FiniteGeneralLinear.ParabolicInduction.Mackey.PositiveTable
+public import FiniteGeneralLinear.ParabolicInduction.Mackey.RowParabolics
+public import FiniteGeneralLinear.ParabolicInduction.Mackey.SymmetricTables
+public import FiniteGeneralLinear.ParabolicInduction.Mackey.TabularFormula
+public import FiniteGeneralLinear.ParabolicInduction.Mackey.UnitColumnRows
+public import FiniteGeneralLinear.ParabolicInduction.Mackey.UnsplitCellActions
+public import FiniteGeneralLinear.ParabolicInduction.Mackey.UnsplitRowLifts
+public import FiniteGeneralLinear.ParabolicInduction.Mackey.UnsplitRows
+
+/-! # Mackey -/

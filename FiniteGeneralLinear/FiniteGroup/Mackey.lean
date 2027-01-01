@@ -1,0 +1,20 @@
+module
+
+public import FiniteGeneralLinear.FiniteGroup.Mackey.CoinductionMackeyCellInduction
+public import FiniteGeneralLinear.FiniteGroup.Mackey.CoinductionMackeyConstituents
+public import FiniteGeneralLinear.FiniteGroup.Mackey.CoinductionMackeyFixed
+public import FiniteGeneralLinear.FiniteGroup.Mackey.CoinductionMackeyJacquetEvaluation
+public import FiniteGeneralLinear.FiniteGroup.Mackey.CoinductionMackeyJacquetFixed
+public import FiniteGeneralLinear.FiniteGroup.Mackey.CoinductionMackeyJacquetInduction
+public import FiniteGeneralLinear.FiniteGroup.Mackey.CoinductionMackeyJacquetIntermediate
+public import FiniteGeneralLinear.FiniteGroup.Mackey.CoinductionMackeyJacquetPiece
+public import FiniteGeneralLinear.FiniteGroup.Mackey.CoinductionMackeyOrbits
+public import FiniteGeneralLinear.FiniteGroup.Mackey.CoinductionMackeyPieceSpace
+public import FiniteGeneralLinear.FiniteGroup.Mackey.CoinductionMackeyStabilizer
+public import FiniteGeneralLinear.FiniteGroup.Mackey.Mackey
+public import FiniteGeneralLinear.FiniteGroup.Mackey.MackeyAlgebra
+public import FiniteGeneralLinear.FiniteGroup.Mackey.MackeyConvolution
+public import FiniteGeneralLinear.FiniteGroup.Mackey.MackeyDecomposition
+public import FiniteGeneralLinear.FiniteGroup.Mackey.MackeyRepresentatives
+
+/-! # Mackey -/

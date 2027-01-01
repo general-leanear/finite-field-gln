@@ -1,0 +1,24 @@
+module
+
+public import FiniteGeneralLinear.ParabolicInduction.Products.Basic
+public import FiniteGeneralLinear.ParabolicInduction.Products.BlockConstituents
+public import FiniteGeneralLinear.ParabolicInduction.Products.CentralCharacter
+public import FiniteGeneralLinear.ParabolicInduction.Products.CoordinateChange
+public import FiniteGeneralLinear.ParabolicInduction.Products.Duality
+public import FiniteGeneralLinear.ParabolicInduction.Products.NormalizedInduction
+public import FiniteGeneralLinear.ParabolicInduction.Products.ParabolicAdjunction
+public import FiniteGeneralLinear.ParabolicInduction.Products.ParabolicAssociativity
+public import FiniteGeneralLinear.ParabolicInduction.Products.ParabolicCommutativity
+public import FiniteGeneralLinear.ParabolicInduction.Products.RefinementEvaluation
+public import FiniteGeneralLinear.ParabolicInduction.Products.RefinementTensor
+public import FiniteGeneralLinear.ParabolicInduction.Products.RetainedFactorInduction
+public import FiniteGeneralLinear.ParabolicInduction.Products.RetainedFactorRefinement
+public import FiniteGeneralLinear.ParabolicInduction.Products.SingleBlock
+public import FiniteGeneralLinear.ParabolicInduction.Products.SingleBlockInduction
+public import FiniteGeneralLinear.ParabolicInduction.Products.StandardIntertwiner
+public import FiniteGeneralLinear.ParabolicInduction.Products.SubquotientParabolic
+public import FiniteGeneralLinear.ParabolicInduction.Products.ThreeBlocks
+public import FiniteGeneralLinear.ParabolicInduction.Products.TwoFactorFamily
+public import FiniteGeneralLinear.ParabolicInduction.Products.TwoFactorInduction
+
+/-! # Products -/

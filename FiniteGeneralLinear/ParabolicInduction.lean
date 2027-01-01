@@ -1,0 +1,32 @@
+module
+
+public import FiniteGeneralLinear.ParabolicInduction.Blocks
+public import FiniteGeneralLinear.ParabolicInduction.Branching
+public import FiniteGeneralLinear.ParabolicInduction.Bruhat
+public import FiniteGeneralLinear.ParabolicInduction.CuspidalData
+public import FiniteGeneralLinear.ParabolicInduction.InducingData
+public import FiniteGeneralLinear.ParabolicInduction.Mackey
+public import FiniteGeneralLinear.ParabolicInduction.Products
+public import FiniteGeneralLinear.ParabolicInduction.Support
+public import FiniteGeneralLinear.Modular.Jacquet.ModularParabolicAdjunction
+public import FiniteGeneralLinear.Modular.Jacquet.ModularCuspidalUnit
+public import FiniteGeneralLinear.Modular.CuspidalData.ModularCuspidalConstituent
+public import FiniteGeneralLinear.Modular.Constituents.ModularInducingData
+public import FiniteGeneralLinear.Modular.Jacquet.ModularCuspidalVanishing
+public import FiniteGeneralLinear.Modular.CuspidalData.ModularCuspidalData
+public import FiniteGeneralLinear.Modular.CuspidalData.ModularCuspidalRefinement
+public import FiniteGeneralLinear.Modular.CuspidalData.ModularCuspidalEmpty
+public import FiniteGeneralLinear.Modular.CuspidalData.ModularCuspidalSupportExistence
+public import FiniteGeneralLinear.Modular.CuspidalData.ModularCuspidalEmbedding
+public import FiniteGeneralLinear.Modular.CuspidalData.ModularCuspidalJacquet
+public import FiniteGeneralLinear.Modular.Determinant.ModularDeterminantInduction
+public import FiniteGeneralLinear.Modular.Determinant.ModularDeterminantCuspidalData
+
+/-!
+# Parabolic induction and cuspidal support
+
+Concrete block-coordinate parabolics, their induced representations, Bruhat
+and Mackey decompositions, the tabular multiplicity formula, and existence
+and uniqueness of cuspidal support and homogeneous factorization.
+`IrreducibleInducingData` and `CuspidalData` package the ordered inducing factors.
+-/

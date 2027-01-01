@@ -1,0 +1,31 @@
+name = "FiniteGeneralLinear"
+version = "0.1.0"
+description = "Representation theory of GLₙ(F_q)"
+license = "MIT"
+releaseRepo = "https://github.com/general-leanear/finite-field-gln"
+preferReleaseBuild = true
+defaultTargets = ["FiniteGeneralLinear"]
+
+[leanOptions]
+warningAsError = true
+pp.unicode.fun = true
+relaxedAutoImplicit = false
+# Dependent tensor and parabolic covariance elaboration in RefinementEvaluation exceeds 200000.
+maxHeartbeats = 800000
+weak.linter.mathlibStandardSet = true
+# Copyright and author notices are centralized in LICENSE.
+# scripts/check_repository.py checks module documentation and duplicate imports.
+weak.linter.style.header = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0-rc1"
+
+[[lean_lib]]
+name = "FiniteGeneralLinear"
+roots = []
+globs = [
+  "FiniteGeneralLinear",
+  "FiniteGeneralLinear.+",
+]

@@ -1,2 +1,32 @@
-# cache and other artifacts produced by Lean's Lake build tool
 .lake/
+.elan/
+*.olean
+*.olean.private
+*.olean.server
+*.ilean
+*.ir
+*.ir.sig
+*.trace
+__pycache__/
+*.py[cod]
+/docbuild/
+/.api-docs/
+.DS_Store
+*~
+*:Zone.Identifier
+
+# TeX notes remain outside repository commits.
+*.tex
+
+# Local references, experiments, and generated output.
+/references/
+/experiments/
+/scratch/
+*.pdf
+*.aux
+*.log
+*.out
+*.synctex.gz
+*.zip
+*.bak
+*.tmp

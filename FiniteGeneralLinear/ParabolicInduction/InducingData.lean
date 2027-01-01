@@ -1,0 +1,15 @@
+module
+
+public import FiniteGeneralLinear.ParabolicInduction.InducingData.IrreducibleDataComparison
+public import FiniteGeneralLinear.ParabolicInduction.InducingData.IrreducibleDataLaws
+public import FiniteGeneralLinear.ParabolicInduction.InducingData.IrreducibleDataPermutation
+public import FiniteGeneralLinear.ParabolicInduction.InducingData.IrreducibleDataPowers
+public import FiniteGeneralLinear.ParabolicInduction.InducingData.IrreducibleDataRefinement
+public import FiniteGeneralLinear.ParabolicInduction.InducingData.IrreducibleDegreeTransport
+public import FiniteGeneralLinear.ParabolicInduction.InducingData.IrreducibleInducingData
+public import FiniteGeneralLinear.ParabolicInduction.InducingData.IrreduciblePairData
+public import FiniteGeneralLinear.ParabolicInduction.InducingData.IrreducibleWordData
+public import FiniteGeneralLinear.ParabolicInduction.InducingData.IrreducibleWordReordering
+public import FiniteGeneralLinear.ParabolicInduction.InducingData.InducingWordMultiplicity
+
+/-! # Inducing Data -/

@@ -1,0 +1,32 @@
+module
+
+public import FiniteGeneralLinear.LinearAlgebra.TracePi
+public import FiniteGeneralLinear.LinearAlgebra.CoordinateSubquotients
+public import FiniteGeneralLinear.LinearAlgebra.FlagComplement
+public import FiniteGeneralLinear.LinearAlgebra.FlagExtension
+public import FiniteGeneralLinear.LinearAlgebra.PiTensorDimension
+public import FiniteGeneralLinear.LinearAlgebra.BlockUnits
+public import FiniteGeneralLinear.LinearAlgebra.TensorFunctions
+public import FiniteGeneralLinear.LinearAlgebra.TensorFamilyFunctions
+public import FiniteGeneralLinear.LinearAlgebra.PowerBasisPairing
+public import FiniteGeneralLinear.LinearAlgebra.ColumnCoefficientNormalization
+public import FiniteGeneralLinear.LinearAlgebra.ColumnShear
+public import FiniteGeneralLinear.LinearAlgebra.FlattenBlocks
+public import FiniteGeneralLinear.LinearAlgebra.IdentityHeadBlock
+public import FiniteGeneralLinear.LinearAlgebra.SingularRow
+public import FiniteGeneralLinear.LinearAlgebra.TensorNonvanishing
+public import FiniteGeneralLinear.LinearAlgebra.TensorRotations
+public import FiniteGeneralLinear.LinearAlgebra.TransposeSimilarity
+public import FiniteGeneralLinear.LinearAlgebra.UnequalCell
+public import FiniteGeneralLinear.LinearAlgebra.TracePairing
+public import FiniteGeneralLinear.LinearAlgebra.FlagCoordinates
+public import FiniteGeneralLinear.LinearAlgebra.FlagProjection
+
+/-!
+# Matrix and tensor constructions
+
+Block matrices, elementary shears, tensor rotations, and endomorphism pairings.
+These constructions use the matrix groups in `FiniteGeneralLinear.Core`.
+The additive trace-character parametrization belongs to
+`LocalFactors.GodementJacquet.TraceCharacters` in `finite-local-factors-lean`.
+-/

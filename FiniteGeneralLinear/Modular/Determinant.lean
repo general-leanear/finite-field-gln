@@ -1,0 +1,16 @@
+module
+
+public import FiniteGeneralLinear.Modular.Determinant.ModularDeterminantBlockSupport
+public import FiniteGeneralLinear.Modular.Determinant.ModularDeterminantCells
+public import FiniteGeneralLinear.Modular.Determinant.ModularDeterminantCuspidalData
+public import FiniteGeneralLinear.Modular.Determinant.ModularDeterminantFactor
+public import FiniteGeneralLinear.Modular.Determinant.ModularDeterminantInduction
+public import FiniteGeneralLinear.Modular.Determinant.ModularDeterminantQuotientSupport
+public import FiniteGeneralLinear.Modular.Determinant.ModularDeterminantSubquotientSupport
+public import FiniteGeneralLinear.Modular.Determinant.ModularDeterminantSupport
+public import FiniteGeneralLinear.Modular.Determinant.ModularRankOneSupportComparison
+public import FiniteGeneralLinear.Modular.Determinant.ModularUnitColumnCharacter
+public import FiniteGeneralLinear.Modular.Determinant.ModularUnitColumnLabels
+public import FiniteGeneralLinear.Modular.Determinant.ModularUnitColumnSupport
+
+/-! # Determinant -/

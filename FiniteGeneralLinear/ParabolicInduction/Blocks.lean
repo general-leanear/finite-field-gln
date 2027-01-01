@@ -1,0 +1,30 @@
+module
+
+public import FiniteGeneralLinear.ParabolicInduction.Blocks.BlockDecomposition
+public import FiniteGeneralLinear.ParabolicInduction.Blocks.BlockDeterminant
+public import FiniteGeneralLinear.ParabolicInduction.Blocks.BlockFlagUnipotent
+public import FiniteGeneralLinear.ParabolicInduction.Blocks.BlockFlags
+public import FiniteGeneralLinear.ParabolicInduction.Blocks.BlockNormalization
+public import FiniteGeneralLinear.ParabolicInduction.Blocks.BlockPermutations
+public import FiniteGeneralLinear.ParabolicInduction.Blocks.BlockRefinement
+public import FiniteGeneralLinear.ParabolicInduction.Blocks.Cardinality
+public import FiniteGeneralLinear.ParabolicInduction.Blocks.FirstBlock
+public import FiniteGeneralLinear.ParabolicInduction.Blocks.FirstBlockComposition
+public import FiniteGeneralLinear.ParabolicInduction.Blocks.GeneralLinearCongr
+public import FiniteGeneralLinear.ParabolicInduction.Blocks.GeneralLinearRepDegreeTransport
+public import FiniteGeneralLinear.ParabolicInduction.Blocks.LabeledBlocks
+public import FiniteGeneralLinear.ParabolicInduction.Blocks.NormalizationParts
+public import FiniteGeneralLinear.ParabolicInduction.Blocks.Transpose
+public import FiniteGeneralLinear.ParabolicInduction.Blocks.TwoBlockComposition
+public import FiniteGeneralLinear.ParabolicInduction.Blocks.TwoBlockDiagonal
+public import FiniteGeneralLinear.ParabolicInduction.Blocks.TwoBlockMatrix
+public import FiniteGeneralLinear.ParabolicInduction.Blocks.TwoBlockRoots
+public import FiniteGeneralLinear.ParabolicInduction.Blocks.TwoBlockStabilizer
+public import FiniteGeneralLinear.ParabolicInduction.Blocks.TwoBlockTriangular
+public import FiniteGeneralLinear.ParabolicInduction.Blocks.TwoBlockUnipotent
+public import FiniteGeneralLinear.ParabolicInduction.Blocks.TwoBlocks
+public import FiniteGeneralLinear.ParabolicInduction.Blocks.UnipotentCardinality
+public import FiniteGeneralLinear.ParabolicInduction.Blocks.UnipotentCoordinates
+public import FiniteGeneralLinear.ParabolicInduction.Blocks.UnipotentPattern
+
+/-! # Blocks -/

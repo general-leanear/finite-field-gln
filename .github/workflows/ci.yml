@@ -1,0 +1,89 @@
+name: Lean CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lean-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    env:
+      LEAN_NUM_THREADS: 2
+      # Compile project and vendor sources; Mathlib uses its dedicated cache.
+      LAKE_NO_CACHE: 'true'
+    outputs:
+      publish-cache: ${{ steps.release.outputs.publish }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Identify the initial release
+        id: release
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        run: |
+          if test "$(git rev-parse HEAD)" = "$(git rev-parse refs/remotes/origin/vinit)"; then
+            python3 scripts/release_cache.py check
+            echo 'publish=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'publish=false' >> "$GITHUB_OUTPUT"
+          fi
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
+      - uses: leanprover/lean-action@v1.6.0
+        with:
+          auto-config: 'false'
+          build: 'false'
+          test: 'false'
+          lint: 'false'
+          use-mathlib-cache: 'true'
+          use-github-cache: 'false'
+      - name: Check sources, build, examples and axioms
+        run: bash scripts/check.sh
+      - name: Package and test cache restoration
+        if: steps.release.outputs.publish == 'true'
+        run: python3 scripts/release_cache.py prepare
+      - name: Pass checked caches to the publication job
+        if: steps.release.outputs.publish == 'true'
+        uses: actions/upload-artifact@v6
+        with:
+          name: lake-cache-${{ github.sha }}
+          path: .lake/release-cache/*
+          include-hidden-files: true
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+          overwrite: true
+
+  publish-cache:
+    needs: check
+    if: needs.check.outputs.publish-cache == 'true' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/download-artifact@v7
+        with:
+          name: lake-cache-${{ github.sha }}
+          path: .lake/release-cache
+      - name: Publish the initial Lake caches
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/release_cache.py publish

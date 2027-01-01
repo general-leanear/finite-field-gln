@@ -1,0 +1,17 @@
+module
+
+public import FiniteGeneralLinear.Modular.Jacquet.ModularCuspidalBorel
+public import FiniteGeneralLinear.Modular.Jacquet.ModularCuspidalCells
+public import FiniteGeneralLinear.Modular.Jacquet.ModularCuspidalDataIntersections
+public import FiniteGeneralLinear.Modular.Jacquet.ModularCuspidalIntersections
+public import FiniteGeneralLinear.Modular.Jacquet.ModularCuspidalUnit
+public import FiniteGeneralLinear.Modular.Jacquet.ModularCuspidalVanishing
+public import FiniteGeneralLinear.Modular.Jacquet.ModularJacquetAdjunction
+public import FiniteGeneralLinear.Modular.Jacquet.ModularJacquetDualVanishing
+public import FiniteGeneralLinear.Modular.Jacquet.ModularJacquetVanishing
+public import FiniteGeneralLinear.Modular.Jacquet.ModularMatchingCells
+public import FiniteGeneralLinear.Modular.Jacquet.ModularPGroupCardinality
+public import FiniteGeneralLinear.Modular.Jacquet.ModularParabolicAdjunction
+public import FiniteGeneralLinear.Modular.Jacquet.ModularUnsplitCellInduction
+
+/-! # Jacquet -/
