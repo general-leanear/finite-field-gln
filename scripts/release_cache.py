@@ -44,19 +44,34 @@ def package_builds() -> list[tuple[str, Path]]:
 
 
 def checked_release_tag() -> str:
-    config = tomllib.loads((ROOT / 'lakefile.toml').read_text())
-    version = config['version']
-    if not re.fullmatch(r'\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?', version):
-        raise ValueError('The package version is not a release version')
     commit = run('git', 'rev-parse', 'HEAD', capture=True)
     if run('git', 'status', '--porcelain', '--untracked-files=normal', capture=True):
         raise ValueError('Release caches require a clean source tree')
-    if run('git', 'rev-list', '--count', 'HEAD', capture=True) != '2':
-        raise ValueError('The initial cache must preserve the GitHub init and add one source init commit')
     expected = os.environ.get('GITHUB_SHA', commit)
     if commit != expected:
         raise ValueError('The checked-out commit differs from the workflow commit')
-    return 'v' + version
+    tagged = subprocess.run(
+        ['git', 'rev-parse', '--verify', 'refs/tags/vinit^{commit}'], cwd=ROOT,
+        text=True, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
+    if tagged.returncode or tagged.stdout.strip() != commit:
+        raise ValueError('The vinit tag must identify the checked-out commit')
+    return 'vinit'
+
+
+def workflow_mode() -> tuple[bool, bool]:
+    """Run one full release build when main and vinit are pushed together."""
+    ref = os.environ.get('GITHUB_REF')
+    if ref == 'refs/tags/vinit':
+        checked_release_tag()
+        return True, True
+    if os.environ.get('GITHUB_EVENT_NAME') == 'push' and ref == 'refs/heads/main':
+        tagged = subprocess.run(
+            ['git', 'rev-parse', '--verify', 'refs/tags/vinit^{commit}'], cwd=ROOT,
+            text=True, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
+        if not tagged.returncode and tagged.stdout.strip() == run(
+                'git', 'rev-parse', 'HEAD', capture=True):
+            return False, False
+    return True, False
 
 
 def prepare() -> None:
@@ -135,8 +150,8 @@ def release_commit(refs: str, tag: str) -> str | None:
 
 def publish() -> None:
     tag = checked_release_tag()
-    if os.environ.get('GITHUB_REF') != 'refs/heads/main':
-        raise ValueError('Initial caches may only be published from main')
+    if os.environ.get('GITHUB_REF') != 'refs/tags/vinit':
+        raise ValueError('Initial caches may only be published from the vinit tag')
     commit = run('git', 'rev-parse', 'HEAD', capture=True)
     output = ROOT / '.lake' / 'release-cache'
     metadata_file = output / 'build-metadata.json'
@@ -178,9 +193,15 @@ def publish() -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('action', choices=['check', 'prepare', 'publish'])
+    parser.add_argument('action', choices=['route', 'check', 'prepare', 'publish'])
     args = parser.parse_args()
-    if args.action == 'check':
+    if args.action == 'route':
+        check, publish_cache = workflow_mode()
+        output = f'run-check={str(check).lower()}\npublish={str(publish_cache).lower()}\n'
+        with open(os.environ['GITHUB_OUTPUT'], 'a') as destination:
+            destination.write(output)
+        print(output, end='')
+    elif args.action == 'check':
         print('Checked initial release:', checked_release_tag())
     elif args.action == 'prepare':
         prepare()

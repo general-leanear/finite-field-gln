@@ -1,4 +1,4 @@
-"""Release guards must preserve the GitHub init and reject conflicting tags."""
+"""Release guards must follow the vinit tag and reject conflicting revisions."""
 
 import json
 import os
@@ -28,26 +28,68 @@ class ReleaseGuards(unittest.TestCase):
         self.git('add', '.')
         self.git('commit', '--quiet', '-m', 'init')
         self.commit = self.git('rev-parse', 'HEAD')
+        self.git('tag', 'vinit')
         self.addCleanup(patch.stopall)
         patch.object(release_cache, 'ROOT', self.root).start()
-        patch.dict(os.environ, {'GITHUB_SHA': self.commit, 'GITHUB_REF': 'refs/heads/main',
+        patch.dict(os.environ, {'GITHUB_SHA': self.commit, 'GITHUB_REF': 'refs/tags/vinit',
+                                'GITHUB_EVENT_NAME': 'push',
                                 'GITHUB_REPOSITORY': 'example/project'}).start()
 
     def git(self, *args):
         return subprocess.check_output(['git', '-C', str(self.root), *args], text=True).strip()
 
     def test_accepts_source_init_above_github_init(self):
-        self.assertEqual(release_cache.checked_release_tag(), 'v0.1.0')
+        self.assertEqual(release_cache.checked_release_tag(), 'vinit')
 
     def test_rejects_uncommitted_sources(self):
         (self.root / 'Example.lean').write_text('def value := 2\n')
         with self.assertRaisesRegex(ValueError, 'clean source tree'):
             release_cache.checked_release_tag()
 
-    def test_rejects_additional_history(self):
+    def test_rejects_commit_that_differs_from_the_tag(self):
         self.git('commit', '--quiet', '--allow-empty', '-m', 'Later change')
-        with self.assertRaisesRegex(ValueError, 'GitHub init'):
+        with patch.dict(os.environ, {'GITHUB_SHA': self.git('rev-parse', 'HEAD')}):
+            with self.assertRaisesRegex(ValueError, 'vinit tag'):
+                release_cache.checked_release_tag()
+
+    def test_accepts_a_tagged_workflow_followup_commit(self):
+        self.git('commit', '--quiet', '--allow-empty', '-m', 'Correct release trigger')
+        self.git('tag', '--force', 'vinit')
+        with patch.dict(os.environ, {'GITHUB_SHA': self.git('rev-parse', 'HEAD')}):
+            self.assertEqual(release_cache.checked_release_tag(), 'vinit')
+
+    def test_branch_named_vinit_cannot_replace_the_tag(self):
+        self.git('tag', '--delete', 'vinit')
+        self.git('branch', 'vinit')
+        with self.assertRaisesRegex(ValueError, 'vinit tag'):
             release_cache.checked_release_tag()
+
+    def test_publishing_from_main_is_rejected(self):
+        with patch.dict(os.environ, {'GITHUB_REF': 'refs/heads/main'}):
+            with self.assertRaisesRegex(ValueError, 'only be published from the vinit tag'):
+                release_cache.publish()
+
+    def test_tag_push_checks_and_publishes(self):
+        self.assertEqual(release_cache.workflow_mode(), (True, True))
+
+    def test_matching_main_push_skips_the_duplicate_build(self):
+        with patch.dict(os.environ, {'GITHUB_REF': 'refs/heads/main'}):
+            self.assertEqual(release_cache.workflow_mode(), (False, False))
+
+    def test_normal_main_update_runs_checks_without_publishing(self):
+        self.git('commit', '--quiet', '--allow-empty', '-m', 'Ordinary source update')
+        with patch.dict(os.environ, {'GITHUB_REF': 'refs/heads/main'}):
+            self.assertEqual(release_cache.workflow_mode(), (True, False))
+
+    def test_pull_request_always_checks_without_publishing(self):
+        with patch.dict(os.environ, {'GITHUB_EVENT_NAME': 'pull_request',
+                                    'GITHUB_REF': 'refs/heads/main'}):
+            self.assertEqual(release_cache.workflow_mode(), (True, False))
+
+    def test_manual_main_check_runs_without_publishing(self):
+        with patch.dict(os.environ, {'GITHUB_EVENT_NAME': 'workflow_dispatch',
+                                    'GITHUB_REF': 'refs/heads/main'}):
+            self.assertEqual(release_cache.workflow_mode(), (True, False))
 
     def test_rejects_wrong_workflow_commit(self):
         with patch.dict(os.environ, {'GITHUB_SHA': 'a' * 40}):
@@ -55,18 +97,18 @@ class ReleaseGuards(unittest.TestCase):
                 release_cache.checked_release_tag()
 
     def test_resolves_annotated_and_lightweight_release_tags(self):
-        lightweight = f'{self.commit}\trefs/tags/v0.1.0\n'
-        self.assertEqual(release_cache.release_commit(lightweight, 'v0.1.0'), self.commit)
-        annotated = f'{"a" * 40}\trefs/tags/v0.1.0\n{self.commit}\trefs/tags/v0.1.0^{{}}\n'
-        self.assertEqual(release_cache.release_commit(annotated, 'v0.1.0'), self.commit)
-        self.assertIsNone(release_cache.release_commit('', 'v0.1.0'))
+        lightweight = f'{self.commit}\trefs/tags/vinit\n'
+        self.assertEqual(release_cache.release_commit(lightweight, 'vinit'), self.commit)
+        annotated = f'{"a" * 40}\trefs/tags/vinit\n{self.commit}\trefs/tags/vinit^{{}}\n'
+        self.assertEqual(release_cache.release_commit(annotated, 'vinit'), self.commit)
+        self.assertIsNone(release_cache.release_commit('', 'vinit'))
 
     def test_rejects_conflicting_remote_tag_before_publishing(self):
         output = self.root / '.lake/release-cache'
         output.mkdir(parents=True)
         archive = output / 'Example.tar.gz'
         archive.write_bytes(b'checked archive fixture')
-        metadata = {'commit': self.commit, 'tag': 'v0.1.0',
+        metadata = {'commit': self.commit, 'tag': 'vinit',
                     'manifest_sha256': release_cache.digest(self.root / 'lake-manifest.json'),
                     'archives': {archive.name: release_cache.digest(archive)}}
         (output / 'build-metadata.json').write_text(json.dumps(metadata))
@@ -74,7 +116,7 @@ class ReleaseGuards(unittest.TestCase):
 
         def fake_remote(*args, **kwargs):
             if args[:2] == ('git', 'ls-remote'):
-                return f'{"b" * 40}\trefs/tags/v0.1.0\n'
+                return f'{"b" * 40}\trefs/tags/vinit\n'
             if args[0] == 'gh':
                 self.fail('Publishing was attempted for a conflicting tag')
             return real_run(*args, **kwargs)

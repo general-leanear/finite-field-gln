@@ -67,9 +67,9 @@ Keep module documentation and source references with each mathematical
 construction. First-party legal notices are centralized in [LICENSE](LICENSE).
 
 GitHub CI runs the complete checks on pushes to `main` and on pull requests.
-The initial commit is also recorded by `vinit`. Its CI build publishes Linux
-x86-64 Lake caches in the `v0.1.0` release, with checksums and exact dependency
-metadata. Publishing uses GitHub's built-in token and needs no repository secrets.
+Pushing the `vinit` tag runs the release build and publishes Linux x86-64
+Lake caches in the `vinit` release, with checksums and exact dependency
+metadata. A matching push to `main` skips the duplicate build. Publishing uses GitHub's built-in token and needs no repository secrets.
 
 After cloning the released source, restore Mathlib and this library's cache with
 `lake exe cache get` and `lake build :release`. A downstream Git dependency
