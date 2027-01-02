@@ -24,7 +24,7 @@ theorem inductionDelta_injective : Function.Injective (inductionDelta ρ) := by
   intro v w he
   have hh := congrArg (fun f : InducedSpace H ρ => f.val 1) he
   simpa only [show (1 : G) = ((1 : H) : G) from rfl,
-    inductionDelta_apply_mem, map_one, Module.End.one_apply] using hh
+    inductionDelta_apply_mem, map_one, one_apply_eq_self] using hh
 
 theorem inducedSpace_nontrivial [Nontrivial V] : Nontrivial (InducedSpace H ρ) := by
   obtain ⟨v, w, hne⟩ := exists_pair_ne V

@@ -63,7 +63,7 @@ def inductionLeftAdjunction :
       by_cases hg : g ∈ H
       · rw [ite_eq_left hg, inductionDelta_apply_mem σ v (⟨g, hg⟩ : H), B.isIntertwining]
         change ρ g⁻¹ (ρ g (B v)) = B v
-        rw [← Module.End.mul_apply, ← ρ.map_mul, inv_mul_cancel, ρ.map_one]
+        rw [← mul_apply_eq_comp, ← ρ.map_mul, inv_mul_cancel, ρ.map_one]
         rfl
       · simp [hg, inductionDelta_apply_not_mem]
     simp_rw [he]

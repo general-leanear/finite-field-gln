@@ -29,7 +29,7 @@ def secondFactorCharacter (ρ : Representation k (G × H) V) (χ : Character k H
     intro h
     change ρ (1, h) (ρ (g, 1) v) = (χ h : k) • ρ (g, 1) v
     have he : ρ (1, h) (ρ (g, 1) v) = ρ (g, 1) (ρ (1, h) v) := by
-      simp [← Module.End.mul_apply, ← map_mul]
+      simp [← mul_apply_eq_comp, ← map_mul]
     have hh := (mem_characterSpace _ _ _).mp hv h
     change ρ (1, h) v = (χ h : k) • v at hh
     rw [he, hh, map_smul]
@@ -57,7 +57,7 @@ def secondFactorCharacterEquiv (ρ : Representation k (G × H) V) (χ : Characte
     change ρ (gh.1.val, gh.2) v.val.val = ((η gh.1 : k) * (χ gh.2 : k)) • v.val.val
     have he : ρ (gh.1.val, gh.2) v.val.val =
         ρ (gh.1.val, 1) (ρ (1, gh.2) v.val.val) := by
-      simp [← Module.End.mul_apply, ← map_mul]
+      simp [← mul_apply_eq_comp, ← map_mul]
     rw [he, hh, map_smul, hg, smul_smul, mul_comm])⟩
   invFun v := ⟨⟨v.val, (mem_characterSpace _ _ _).mpr (fun h => by
     change ρ (1, h) v.val = (χ h : k) • v.val

@@ -127,6 +127,8 @@ theorem isUnit_pivot_col {n : ℕ} (M : Matrix (Fin n ⊕ Unit) (Fin n ⊕ Unit)
     IsUnit (Matrix.Pivot.listTransvecCol M).prod := by
   apply isUnit_list_prod
   intro N hN
+  simp only [Matrix.Pivot.listTransvecCol, Matrix.Pivot.listTransvecStructCol,
+    List.map_ofFn] at hN
   obtain ⟨i, rfl⟩ := List.mem_ofFn.mp hN
   exact isUnit_transvection _ _ (by simp) _
 
@@ -134,6 +136,8 @@ theorem isUnit_pivot_row {n : ℕ} (M : Matrix (Fin n ⊕ Unit) (Fin n ⊕ Unit)
     IsUnit (Matrix.Pivot.listTransvecRow M).prod := by
   apply isUnit_list_prod
   intro N hN
+  simp only [Matrix.Pivot.listTransvecRow, Matrix.Pivot.listTransvecStructRow,
+    List.map_ofFn] at hN
   obtain ⟨i, rfl⟩ := List.mem_ofFn.mp hN
   exact isUnit_transvection _ _ (by simp) _
 
@@ -143,6 +147,8 @@ theorem pivot_col_blockTriangular {n : ℕ}
     (Matrix.Pivot.listTransvecCol M).prod.BlockTriangular (splitIndex (Fin.last n)) := by
   apply blockTriangular_list_prod
   intro N hN
+  simp only [Matrix.Pivot.listTransvecCol, Matrix.Pivot.listTransvecStructCol,
+    List.map_ofFn] at hN
   obtain ⟨i, rfl⟩ := List.mem_ofFn.mp hN
   apply transvection_blockTriangular
   exact Or.inl (by simpa using Fin.le_last i.castSucc)
@@ -154,6 +160,8 @@ theorem pivot_row_blockTriangular {n : ℕ} (p : Fin (n + 1))
     (Matrix.Pivot.listTransvecRow M).prod.BlockTriangular (splitIndex p) := by
   apply blockTriangular_list_prod
   intro N hN
+  simp only [Matrix.Pivot.listTransvecRow, Matrix.Pivot.listTransvecStructRow,
+    List.map_ofFn] at hN
   obtain ⟨i, rfl⟩ := List.mem_ofFn.mp hN
   apply transvection_blockTriangular
   by_cases hi : p ≤ p.succAbove i
@@ -198,7 +206,8 @@ theorem exists_triangular_monomial (n : ℕ) (M : Matrix (Fin n) (Fin n) F) (hM 
     let C := Cₗ * M₀ * Cᵣ
     have hC : IsUnit C := ((isUnit_pivot_col M₀).mul hM₀).mul (isUnit_pivot_row M₀)
     have hdiag : C.IsTwoBlockDiagonal :=
-      Matrix.Pivot.isTwoBlockDiagonal_listTransvecCol_mul_mul_listTransvecRow M₀ hp₀
+      Matrix.Pivot.isTwoBlockDiagonal_listTransvecCol_mul_mul_listTransvecRow M₀
+        (isUnit_iff_ne_zero.mpr hp₀)
     have hCeq : C = Matrix.fromBlocks C.toBlocks₁₁ 0 0 C.toBlocks₂₂ := by
       conv_lhs => rw [← Matrix.fromBlocks_toBlocks C, hdiag.1, hdiag.2]
     have hparts : IsUnit C.toBlocks₁₁ ∧ IsUnit C.toBlocks₂₂ := by

@@ -36,7 +36,7 @@ def coindHomEquiv (φ : H →* G) (ρ : Representation k G V) (σ : Representati
         { toFun v := ⟨fun g => A (ρ g v), by
             intro h g
             change A (ρ (φ h * g) v) = σ h (A (ρ g v))
-            rw [map_mul, Module.End.mul_apply]
+            rw [map_mul, mul_apply_eq_comp]
             exact congrArg (fun f : V →ₗ[k] W => f (ρ g v)) (A.isIntertwining' h)⟩
           map_add' := by intros; ext g; simp
           map_smul' := by intros; ext g; simp }

@@ -50,8 +50,8 @@ theorem exists_unsplit_bruhat_table_of_cuspidal_fixed
     intro h
     have he := congrArg (δ p') h
     have hz : v = 0 := by
-      simpa only [v', ← Module.End.mul_apply, ← map_mul, mul_inv_cancel,
-        map_one, Module.End.one_apply, map_zero] using he
+      simpa only [v', ← mul_apply_eq_comp, ← map_mul, mul_inv_cancel,
+        map_one, one_apply_eq_self, map_zero] using he
     exact hv hz
   have hfix' : v' ∈ Representation.invariants
       (((externalTensorFamily π).comp A.rowLevi).comp A.columnLevi.ker.subtype) := by
@@ -75,9 +75,9 @@ theorem exists_unsplit_bruhat_table_of_cuspidal_fixed
     change δ a (δ p'⁻¹ v) = δ p'⁻¹ v
     have he : a * p'⁻¹ = p'⁻¹ * t := by dsimp [t]; group
     calc
-      δ a (δ p'⁻¹ v) = δ (a * p'⁻¹) v := by rw [map_mul, Module.End.mul_apply]
+      δ a (δ p'⁻¹ v) = δ (a * p'⁻¹) v := by rw [map_mul, mul_apply_eq_comp]
       _ = δ (p'⁻¹ * t) v := by rw [he]
-      _ = δ p'⁻¹ (δ t v) := by rw [map_mul, Module.End.mul_apply]
+      _ = δ p'⁻¹ (δ t v) := by rw [map_mul, mul_apply_eq_comp]
       _ = δ p'⁻¹ v := congrArg (δ p'⁻¹) htfix
   exact ⟨A, hA, A.unique_row_cell_of_cuspidal_column_kernel_fixed π hπ v' hv' hfix'⟩
 

@@ -42,7 +42,7 @@ theorem externalTensorFamily_irreducible {I : Type v} [Finite I]
       [∀ j, Representation.IsIrreducible (σ j)],
       Fintype.card J = n → Representation.IsIrreducible (externalTensorFamily σ) := by
     induction n using Nat.strong_induction_on with
-    | h n ih =>
+    | ind n ih =>
       intro J _ H X _ _ _ _ σ _ hn
       by_cases hJ : Nonempty J
       · let j₀ : J := Classical.choice hJ

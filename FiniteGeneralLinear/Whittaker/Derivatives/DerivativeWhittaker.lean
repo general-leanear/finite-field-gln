@@ -78,7 +78,7 @@ theorem mem_phiMinus_mirabolicVectors (ψ : AddChar F ℂ)
         (congrArg Subtype.val (hv u₀))
     have hc := congrArg (fun a => (character ψ a : ℂ)) (unipotent_factor u)
     rw [map_mul, Units.val_mul, character_unipotentRadical, character_unipotentSection] at hc
-    rw [← he, π.map_mul, Module.End.mul_apply, ha, map_smul,
+    rw [← he, π.map_mul, mul_apply_eq_comp, ha, map_smul,
       (mem_phiMinusSpace_iff ψ π v.val).mp v.property x, smul_smul, mul_comm]
     exact congrArg (fun a : ℂ => a • v.val) hc
   · intro hv u
@@ -122,7 +122,7 @@ theorem mirabolicVectors_zero {V : Type*} [AddCommGroup V] [Module ℂ V]
   intro v _
   apply (mem_mirabolicVectors π ψ v).mpr
   intro u
-  rw [Subsingleton.elim (unipotentToMirabolic u) 1, π.map_one, Module.End.one_apply,
+  rw [Subsingleton.elim (unipotentToMirabolic u) 1, π.map_one, one_apply_eq_self,
     character_val, simpleRootSum_succ]
   simp
 

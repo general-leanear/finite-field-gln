@@ -68,7 +68,7 @@ theorem characterProjection_inertia (ρ : Representation ℂ G V)
       (χ h : ℂ)⁻¹ • ρ g.val (ρ h.val v)
   rw [g.property h, MulAut.conjNormal_apply]
   congr 1
-  simp [← Module.End.mul_apply, ← map_mul, mul_assoc]
+  simp [← mul_apply_eq_comp, ← map_mul, mul_assoc]
 
 /-- The projection to the eigenspace, as a map of inertia-group representations. -/
 def inertiaProjection (ρ : Representation ℂ G V) :
@@ -108,7 +108,7 @@ theorem characterProjection_translate_eq_zero (ρ : Representation ℂ G V)
   change ρ a.val (ρ g v.val) = (χ (MulAut.conjNormal g⁻¹ a) : ℂ) • ρ g v.val
   have he : a.val * g = g * (MulAut.conjNormal g⁻¹ a).val := by
     rw [MulAut.conjNormal_apply]; group
-  rw [← Module.End.mul_apply, ← ρ.map_mul, he, ρ.map_mul, Module.End.mul_apply,
+  rw [← mul_apply_eq_comp, ← ρ.map_mul, he, ρ.map_mul, mul_apply_eq_comp,
     v.property, map_smul]
 
 /-- The orbit map sends an eigenvector to its inducing delta function. -/
@@ -167,7 +167,7 @@ theorem characterProjection_conjugate (ρ : Representation ℂ G V) (g : G) (v :
       (χ (MulAut.conjNormal g h) : ℂ)⁻¹ • ρ g (ρ h.val v)
   rw [MulAut.conjNormal_apply]
   congr 1
-  simp [← Module.End.mul_apply, ← map_mul, mul_assoc]
+  simp [← mul_apply_eq_comp, ← map_mul, mul_assoc]
 
 /-- If the nontrivial characters form one orbit, the orbit map kills exactly
 the radical-fixed vectors.
@@ -191,7 +191,7 @@ theorem inertiaOrbitMap_ker [IsMulCommutative N]
       change characterProjection (ρ.comp N.subtype) χ (ρ g v) = 0 at he
       rw [characterProjection_conjugate] at he
       have hh := congrArg (ρ g⁻¹) he
-      rw [map_zero, ← Module.End.mul_apply, ← ρ.map_mul, inv_mul_cancel, ρ.map_one] at hh
+      rw [map_zero, ← mul_apply_eq_comp, ← ρ.map_mul, inv_mul_cancel, ρ.map_one] at hh
       exact hh
     have he := sum_characterProjection_multiplicative (ρ.comp N.subtype) v
     rw [Finset.sum_eq_single (1 : Character ℂ N)] at he

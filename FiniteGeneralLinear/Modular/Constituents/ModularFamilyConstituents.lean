@@ -45,7 +45,7 @@ private theorem exists_family_irreducible_quotient_modular_same_universe
           ∃ A : (externalTensorFamily (fun j => (cs j).representation)).IntertwiningMap σ,
             Function.Surjective A := by
     induction n using Nat.strong_induction_on with
-    | h n ih =>
+    | ind n ih =>
       intro J _ H _ W _ _ _ σ _ hn
       by_cases hJ : Nonempty J
       · let j₀ : J := Classical.choice hJ

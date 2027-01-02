@@ -35,8 +35,8 @@ def inverseTransposeVectorMap :
     vectors π ψ →ₗ[ℂ] vectors (π.comp inverseTranspose.toMonoidHom) (-ψ) where
   toFun v := ⟨π longWeyl v.val, (mem_vectors _ _ _).mpr (fun u => by
     change π (inverseTranspose u.val) (π longWeyl v.val) = _
-    rw [← Module.End.mul_apply, ← map_mul, inverseTranspose_mul_longWeyl,
-      map_mul, Module.End.mul_apply]
+    rw [← mul_apply_eq_comp, ← map_mul, inverseTranspose_mul_longWeyl,
+      map_mul, mul_apply_eq_comp]
     have hv := (mem_vectors π ψ v.val).mp v.property (unipotentInverseReflection u)
     rw [hv, map_smul]
     congr 1
@@ -57,8 +57,8 @@ def inverseTransposeVectorsEquiv :
     · intro v w h
       apply Subtype.ext
       have he := congrArg (fun z => π longWeyl z.val) h
-      simpa only [inverseTransposeVectorMap_apply, ← Module.End.mul_apply,
-        ← map_mul, longWeyl_mul_self, map_one, Module.End.one_apply] using he
+      simpa only [inverseTransposeVectorMap_apply, ← mul_apply_eq_comp,
+        ← map_mul, longWeyl_mul_self, map_one, one_apply_eq_self] using he
     · intro w
       let v := inverseTransposeVectorMap (π.comp inverseTranspose.toMonoidHom) (-ψ) w
       have hi : (π.comp inverseTranspose.toMonoidHom).comp
@@ -70,8 +70,8 @@ def inverseTransposeVectorsEquiv :
       refine ⟨⟨v.val, hv⟩, ?_⟩
       apply Subtype.ext
       change π longWeyl (π (inverseTranspose longWeyl) w.val) = w.val
-      simp only [inverseTranspose_longWeyl, ← Module.End.mul_apply, ← map_mul,
-        longWeyl_mul_self, map_one, Module.End.one_apply])
+      simp only [inverseTranspose_longWeyl, ← mul_apply_eq_comp, ← map_mul,
+        longWeyl_mul_self, map_one, one_apply_eq_self])
 
 theorem inverseTransposeVectorsEquiv_apply (v : vectors π ψ) :
     (inverseTransposeVectorsEquiv π ψ v).val = π longWeyl v.val := rfl

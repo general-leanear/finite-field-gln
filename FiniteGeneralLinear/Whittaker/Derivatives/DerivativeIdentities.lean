@@ -36,7 +36,7 @@ theorem phiInducing_radical_action (ψ : AddChar F ℂ)
   have he : Subgroup.inclusion radical_le_inertia u = u'.val := rfl
   rw [he, characterTwist_apply]
   change (inertiaCharacter ψ u'.val : ℂ) • σ (inertiaQuotient u'.val) v = _
-  rw [u'.property, σ.map_one, Module.End.one_apply, inertiaCharacter_kernel]
+  rw [u'.property, σ.map_one, one_apply_eq_self, inertiaCharacter_kernel]
   simp [u']
 
 /-- The smaller mirabolic acts by its diagonal embedding. -/
@@ -110,7 +110,7 @@ theorem phiMinus_psiPlus_eq_bot (ψ : AddChar F ℂ) (hψ : ψ ≠ 0)
   change v = 0
   have he := hv u
   change σ (mirabolicQuotient u.val) v = (radicalCharacter ψ u : ℂ) • v at he
-  rw [u.property, σ.map_one, Module.End.one_apply] at he
+  rw [u.property, σ.map_one, one_apply_eq_self] at he
   have hz : ((radicalCharacter ψ u : ℂ) - 1) • v = 0 := by
     rw [sub_smul, one_smul, ← he, sub_self]
   exact (smul_eq_zero.mp hz).resolve_left (sub_ne_zero.mpr (fun h => hu (Units.ext h)))

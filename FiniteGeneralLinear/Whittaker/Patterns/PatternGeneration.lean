@@ -72,7 +72,7 @@ theorem induction_on (C : GeneralLinear n F → Prop)
     (u : P.subgroup (F := F)) : C u.val := by
   classical
   induction hcard : P.roots.card using Nat.strong_induction_on generalizing P with
-  | h d ih =>
+  | ind d ih =>
     by_cases hp : P.roots.Nonempty
     · obtain ⟨i, j, hr, hi⟩ := P.exists_indecomposable hp
       have hne : i ≠ j := fun he => P.irrefl i (he ▸ hr)
@@ -111,7 +111,7 @@ theorem mem_jacquet_of_roots (π : Representation ℂ (GeneralLinear n F) V)
       simp
     · rintro g h ⟨hgm, hg⟩ ⟨hhm, hh⟩
       refine ⟨P.subgroup.mul_mem hgm hhm, ?_⟩
-      rw [map_mul, Module.End.mul_apply, hh, map_smul, hg, smul_smul]
+      rw [map_mul, mul_apply_eq_comp, hh, map_smul, hg, smul_smul]
       change _ = (χ (⟨g, hgm⟩ * ⟨h, hhm⟩) : ℂ) • v
       rw [map_mul, Units.val_mul, mul_comm]
     · intro i j hij t

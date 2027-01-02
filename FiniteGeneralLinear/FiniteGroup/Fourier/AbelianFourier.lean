@@ -77,7 +77,7 @@ theorem sum_characterProjection (ρ : Representation ℂ (Multiplicative A) V) (
     rw [hs]
   simp_rw [he]
   simp only [ite_smul, zero_smul, Finset.sum_ite_eq', Finset.mem_univ, ite_true,
-    ρ.map_one, Module.End.one_apply, smul_smul]
+    ρ.map_one, one_apply_eq_self, smul_smul]
   have hc : (Fintype.card A : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr Fintype.card_ne_zero
   rw [Fintype.card_congr (Multiplicative.toAdd : Multiplicative A ≃ A)]
   rw [inv_mul_cancel₀ hc, one_smul]

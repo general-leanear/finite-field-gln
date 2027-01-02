@@ -55,8 +55,8 @@ def commutingCharacterRestriction (ρ : Representation ℂ A V) (φ : B →* A)
     change ρ (φ b) (ρ a v) = (χ b : ℂ) • ρ a v
     calc
       ρ (φ b) (ρ a v) = ρ a (ρ (φ b) v) := by
-        rw [← Module.End.mul_apply, ← map_mul, mul_comm (φ b) a, map_mul,
-          Module.End.mul_apply]
+        rw [← mul_apply_eq_comp, ← map_mul, mul_comm (φ b) a, map_mul,
+          mul_apply_eq_comp]
       _ = (χ b : ℂ) • ρ a v := by rw [hh, map_smul]
 
 /-- An occurring partial character extends without changing any prescribed value. -/

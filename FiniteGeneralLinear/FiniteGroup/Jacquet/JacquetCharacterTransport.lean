@@ -31,7 +31,7 @@ def jacquetCharacterConjugationEquiv (ρ : Representation k G V) (H : Subgroup G
   toFun v := ⟨ρ g v.val, fun h => by
     let h' : H := ⟨g⁻¹ * h.val * g, hg h⟩
     have hm : h.val * g = g * h'.val := by dsimp [h']; group
-    rw [← Module.End.mul_apply, ← map_mul, hm, map_mul, Module.End.mul_apply,
+    rw [← mul_apply_eq_comp, ← map_mul, hm, map_mul, mul_apply_eq_comp,
       v.property h', map_smul]
     exact congrArg (fun a : kˣ => (a : k) • ρ g v.val) (hc h)⟩
   invFun v := ⟨ρ g⁻¹ v.val, fun h => by
@@ -40,17 +40,17 @@ def jacquetCharacterConjugationEquiv (ρ : Representation k G V) (H : Subgroup G
     have hc' : η h' = χ h := (hc h').symm.trans (congrArg χ (Subtype.ext (by
       change g⁻¹ * (g * h.val * g⁻¹) * g = h.val
       group)))
-    rw [← Module.End.mul_apply, ← map_mul, hm, map_mul, Module.End.mul_apply,
+    rw [← mul_apply_eq_comp, ← map_mul, hm, map_mul, mul_apply_eq_comp,
       v.property h', map_smul, hc']⟩
   left_inv v := by
     apply Subtype.ext
     change ρ g⁻¹ (ρ g v.val) = v.val
-    rw [← Module.End.mul_apply, ← map_mul, inv_mul_cancel, map_one]
+    rw [← mul_apply_eq_comp, ← map_mul, inv_mul_cancel, map_one]
     rfl
   right_inv v := by
     apply Subtype.ext
     change ρ g (ρ g⁻¹ v.val) = v.val
-    rw [← Module.End.mul_apply, ← map_mul, mul_inv_cancel, map_one]
+    rw [← mul_apply_eq_comp, ← map_mul, mul_inv_cancel, map_one]
     rfl
   map_add' v w := Subtype.ext (map_add (ρ g) v.val w.val)
   map_smul' a v := Subtype.ext ((ρ g).map_smul a v.val)

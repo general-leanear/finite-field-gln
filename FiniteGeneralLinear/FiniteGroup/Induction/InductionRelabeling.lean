@@ -59,7 +59,7 @@ def coindOfEquiv (e : H ≃* G) (ρ : Representation k H V) :
       invFun := fun v => ⟨fun g => ρ (e.symm g) v, by
         intro h g
         simp only [MulEquiv.coe_toMonoidHom, map_mul, MulEquiv.symm_apply_apply,
-          Module.End.mul_apply]⟩
+          mul_apply_eq_comp]⟩
       left_inv := by
         intro f
         ext g

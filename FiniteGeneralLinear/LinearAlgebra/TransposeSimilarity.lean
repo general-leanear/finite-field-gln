@@ -40,7 +40,7 @@ theorem matrix_conjugate_transpose (A : Matrix ι ι K) :
     exact hT x y
   have hm : A.transpose * B.toMatrix' = B.toMatrix' * A := by
     simpa only [BilinForm.toMatrix'_compLeft, BilinForm.toMatrix'_compRight,
-      LinearMap.toMatrix'_toLin'] using congrArg BilinForm.toMatrix' hc
+      Matrix.toLin'_apply', Matrix.toMatrix'_mulVecLin] using congrArg BilinForm.toMatrix' hc
   change B.toMatrix' * A * (S⁻¹ : Matrix.GeneralLinearGroup ι K) = _
   rw [← hm, mul_assoc]
   change A.transpose * ((S : Matrix ι ι K) * (S⁻¹ : Matrix.GeneralLinearGroup ι K)) = _

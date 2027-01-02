@@ -97,7 +97,7 @@ theorem inductionAverage_delta (w : G) (L : V →ₗ[k] W)
       rw [show (inductionDelta ρ v).val (w * a.val * w⁻¹) =
           ρ (intertwinerIntersectionSource H K w ⟨a, ha⟩) v from
         inductionDelta_apply_mem ρ v (intertwinerIntersectionSource H K w ⟨a, ha⟩), hL]
-      rw [← Module.End.mul_apply, ← τ.map_mul, inv_mul_cancel, τ.map_one]
+      rw [← mul_apply_eq_comp, ← τ.map_mul, inv_mul_cancel, τ.map_one]
       rfl
     · have ha' : w * a.val * w⁻¹ ∉ H := ha
       rw [ite_eq_right ha, inductionDelta_apply_not_mem ρ v _ ha', map_zero, map_zero]

@@ -37,7 +37,7 @@ def productInducedSpaceCosetEquiv :
     rw [rightCoset_mul, rightCoset_mul, rightCosetFactor_mul, rightCosetFactor_mul]
     change (externalTensor ρ τ)
       ((h.1, h.2) * (rightCosetFactor H x.1, rightCosetFactor K x.2)) _ = _
-    rw [map_mul, Module.End.mul_apply]⟩
+    rw [map_mul, mul_apply_eq_comp]⟩
   left_inv f := by
     apply Subtype.ext
     funext x
@@ -57,7 +57,7 @@ def productInducedSpaceCosetEquiv :
     rw [rightCosetFactor_out, rightCosetFactor_out]
     change (externalTensor ρ τ) (1 : H × K) _ = _
     rw [map_one]
-    simp only [Module.End.one_apply]
+    simp only [one_apply_eq_self]
     change F (Quotient.mk'' q.1.out, Quotient.mk'' q.2.out) = F q
     simp only [Quotient.out_eq', Prod.mk.eta]
   map_add' _ _ := rfl

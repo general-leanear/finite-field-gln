@@ -23,6 +23,7 @@ variable {k G V W : Type*} [Field k] [Group G] [Finite G] [CharZero k] [IsAlgClo
 def IsMultiplicityFree (ρ : Representation k G V) : Prop :=
   ∀ χ : IrreducibleCharacter k G, multiplicity χ ρ ≤ 1
 
+omit [Module.Finite k V] in
 /-- A commutative endomorphism algebra bounds every irreducible multiplicity by one. -/
 theorem finrank_hom_le_one_of_end_commutative (ρ : Representation k G V)
     (hρ : ∀ A B : ρ.IntertwiningMap ρ, A * B = B * A)
@@ -56,6 +57,7 @@ theorem finrank_hom_le_one_of_end_commutative (ρ : Representation k G V)
     rw [hBA, hBA, hc', map_smul] at hh
     exact hh
 
+omit [Module.Finite k V] in
 /-- Commutativity of the equivariant endomorphism algebra implies multiplicity freeness. -/
 theorem multiplicityFree_of_end_commutative (ρ : Representation k G V)
     (hρ : ∀ A B : ρ.IntertwiningMap ρ, A * B = B * A) : IsMultiplicityFree ρ :=

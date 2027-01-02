@@ -41,8 +41,8 @@ theorem invariantPairing_eq_smul_eval (ρ : Representation k G V) [Representatio
       change φ (A (ρ g v)) = φ (ρ g (A v))
       rw [hA]
       have he := hB g v (ρ.dual g⁻¹ φ)
-      rw [← Module.End.mul_apply, ← map_mul, mul_inv_cancel, map_one,
-        Module.End.one_apply] at he
+      rw [← mul_apply_eq_comp, ← map_mul, mul_inv_cancel, map_one,
+        one_apply_eq_self] at he
       calc
         B (ρ g v) φ = B v (ρ.dual g⁻¹ φ) := he
         _ = (ρ.dual g⁻¹ φ) (A v) := (hA _ _).symm
@@ -71,7 +71,7 @@ theorem invariantPairing_of_irreducible_restriction
   intro g v φ
   rw [hc, hc]
   simp only [Representation.dual_apply, Module.Dual.transpose_apply, LinearMap.comp_apply,
-    ← Module.End.mul_apply, ← map_mul, inv_mul_cancel, map_one, Module.End.one_apply]
+    ← mul_apply_eq_comp, ← map_mul, inv_mul_cancel, map_one, one_apply_eq_self]
 
 /-- Contragredience inverts the central character. -/
 theorem centralCharacterAlong_dual {Z : Type*} [Group Z]
@@ -87,7 +87,7 @@ theorem centralCharacterAlong_dual {Z : Type*} [Group Z]
   have ha := centralCharacterAlong_action ρ z hz a⁻¹
   change φ (ρ (z a)⁻¹ v) = (centralCharacterAlong ρ.dual z hz a : k) * φ v at he
   rw [← map_inv z, ha] at he
-  simp only [LinearMap.smul_apply, Module.End.one_apply, map_smul, smul_eq_mul] at he
+  simp only [LinearMap.smul_apply, one_apply_eq_self, map_smul, smul_eq_mul] at he
   exact mul_right_cancel₀ hφ he.symm
 
 end FiniteGeneralLinear

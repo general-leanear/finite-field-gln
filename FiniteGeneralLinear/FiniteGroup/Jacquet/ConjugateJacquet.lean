@@ -50,7 +50,7 @@ def conjugateJacquetEquiv (ρ : Representation k G V) (H : Subgroup G)
     have hm : h.val * g = g * h'.val := by
       change h.val * g = g * (g⁻¹ * h.val * g)
       group
-    rw [← Module.End.mul_apply, ← map_mul, hm, map_mul, Module.End.mul_apply,
+    rw [← mul_apply_eq_comp, ← map_mul, hm, map_mul, mul_apply_eq_comp,
       v.property h', map_smul]
     have hc : conjugateCharacter H χ g h' = χ h :=
       congrArg χ ((conjugateSubgroupEquiv H g).apply_symm_apply h)
@@ -60,18 +60,18 @@ def conjugateJacquetEquiv (ρ : Representation k G V) (H : Subgroup G)
     have hm : h.val * g⁻¹ = g⁻¹ * h'.val := by
       change h.val * g⁻¹ = g⁻¹ * (g * h.val * g⁻¹)
       group
-    rw [← Module.End.mul_apply, ← map_mul, hm, map_mul, Module.End.mul_apply,
+    rw [← mul_apply_eq_comp, ← map_mul, hm, map_mul, mul_apply_eq_comp,
       v.property h', map_smul]
     rfl⟩
   left_inv v := by
     apply Subtype.ext
     change ρ g⁻¹ (ρ g v.val) = v.val
-    rw [← Module.End.mul_apply, ← map_mul, inv_mul_cancel, map_one]
+    rw [← mul_apply_eq_comp, ← map_mul, inv_mul_cancel, map_one]
     rfl
   right_inv v := by
     apply Subtype.ext
     change ρ g (ρ g⁻¹ v.val) = v.val
-    rw [← Module.End.mul_apply, ← map_mul, mul_inv_cancel, map_one]
+    rw [← mul_apply_eq_comp, ← map_mul, mul_inv_cancel, map_one]
     rfl
   map_add' v w := Subtype.ext (map_add (ρ g) v.val w.val)
   map_smul' a v := Subtype.ext ((ρ g).map_smul a v.val)

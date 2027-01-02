@@ -82,8 +82,8 @@ private theorem inner_move (hτ : ∀ a : K, ∀ v w : W,
     inner ℂ (τ a v) (τ a w) = inner ℂ v w) (a : K) (v w : W) :
     inner ℂ (τ a⁻¹ v) w = inner ℂ v (τ a w) := by
   have he := hτ a (τ a⁻¹ v) w
-  simpa only [← Module.End.mul_apply, ← map_mul, mul_inv_cancel, map_one,
-    Module.End.one_apply] using he.symm
+  simpa only [← mul_apply_eq_comp, ← map_mul, mul_inv_cancel, map_one,
+    one_apply_eq_self] using he.symm
 
 open Classical in
 theorem inducedInner_average (hτ : ∀ a : K, ∀ v w : W,

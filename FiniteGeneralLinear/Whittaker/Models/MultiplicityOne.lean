@@ -57,7 +57,7 @@ theorem model_eq (π : Representation ℂ (GeneralLinear n F) V)
   have hd : Module.finrank ℂ (functionals π ψ) = 1 := by
     rw [finrank_functionals]
     exact irreducible_generic_whittakerType π ψ hψ hg
-  obtain ⟨c, hc⟩ := (finrank_eq_one_iff_of_nonzero' ℓ hℓ).mp hd m
+  obtain ⟨c, hc⟩ := (finrank_eq_one_iff_of_ne_zero' ℓ hℓ).mp hd m
   have hc0 : c ≠ 0 := by intro hz; apply hm; rw [← hc, hz, zero_smul]
   have he : modelMap π ψ m = c • modelMap π ψ ℓ := by
     rw [← hc]

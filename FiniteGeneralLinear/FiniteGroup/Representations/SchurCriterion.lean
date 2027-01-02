@@ -44,7 +44,7 @@ theorem isSimpleModule_of_finrank_end_eq_one {k R M : Type*} [Field k] [Ring R]
     have hv' := congrArg (fun f : Module.End R M => f v) hz
     rw [show e v = v from p.projection_apply_of_mem_left hpq hv] at hv'
     exact hv0 hv'
-  obtain ⟨c, hc⟩ := (finrank_eq_one_iff_of_nonzero' e he).mp hdim (LinearMap.id : Module.End R M)
+  obtain ⟨c, hc⟩ := (finrank_eq_one_iff_of_ne_zero' e he).mp hdim (LinearMap.id : Module.End R M)
   apply top_unique
   intro v _
   have hv := congrArg (fun f : Module.End R M => f v) hc

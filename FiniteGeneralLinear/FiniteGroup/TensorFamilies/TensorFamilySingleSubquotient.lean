@@ -102,6 +102,7 @@ theorem externalTensorFamily_single_eq_smul
         simpa using h (x i)
       · simp [hr]
     rw [hx, (PiTensorProduct.tprod k).map_update_smul, Function.update_eq_self]
+    simp only [RingHom.id_apply]
   exact LinearMap.congr_fun he v
 
 /-- An irreducible subquotient after restriction to one factor of a

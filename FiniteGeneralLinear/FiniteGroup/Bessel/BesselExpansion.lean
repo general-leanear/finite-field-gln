@@ -96,7 +96,7 @@ theorem characterFunctional_eq_mul [Finite ↥H]
   classical
   let := Fintype.ofFinite (↥H)
   have hv0 : v ≠ 0 := by intro he; rw [he] at hv; simp at hv
-  obtain ⟨c, hc⟩ := (finrank_eq_one_iff_of_nonzero' v hv0).mp hd
+  obtain ⟨c, hc⟩ := (finrank_eq_one_iff_of_ne_zero' v hv0).mp hd
     (projectCharacterSpace (ρ.comp H.subtype) χ w)
   have he := congrArg (fun z : characterSpace (ρ.comp H.subtype) χ => ℓ z.val) hc
   change ℓ (c • v.val) = ℓ (characterProjection (ρ.comp H.subtype) χ w) at he
@@ -132,7 +132,7 @@ theorem sum_bessel_rank_one
       intro w
       change A (ρ u.val w) = (χ u : k) * A w
       rw [hA, hA]
-      simp only [← Module.End.mul_apply, ← map_mul]
+      simp only [← mul_apply_eq_comp, ← map_mul]
       calc
         _ = ∑ x : G, f (u.val * x) * ℓ (ρ ((u.val * x)⁻¹ * u.val) w) :=
           (Equiv.sum_comp (Equiv.mulLeft u.val) _).symm
@@ -141,7 +141,7 @@ theorem sum_bessel_rank_one
             inv_mul_cancel, mul_one] }
   have he := characterFunctional_eq_mul ρ H χ hd ℓ L v hv (ρ g v.val)
   change A (ρ g v.val) = A v.val * ℓ (ρ g v.val) at he
-  simp only [hA, ← Module.End.mul_apply, ← map_mul] at he
+  simp only [hA, ← mul_apply_eq_comp, ← map_mul] at he
   simpa only [besselCoefficient_eq_functional ρ H χ ℓ v hv hd] using he
 
 omit [IsAlgClosed k] [Fintype G] in

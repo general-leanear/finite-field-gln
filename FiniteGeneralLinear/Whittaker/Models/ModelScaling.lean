@@ -33,7 +33,7 @@ def scaleFunctional (π : Representation ℂ (GeneralLinear n F) V)
       group
     change ℓ (π (scalingDiagonal a)⁻¹ (π u.val v)) =
       (character (ψ.mulShift (a : F)) u : ℂ) * ℓ (π (scalingDiagonal a)⁻¹ v)
-    rw [← Module.End.mul_apply, ← map_mul, he, map_mul, Module.End.mul_apply]
+    rw [← mul_apply_eq_comp, ← map_mul, he, map_mul, mul_apply_eq_comp]
     have hℓ := Representation.IntertwiningMap.isIntertwining
       (π.comp (upperUnipotent n).subtype) (characterRepresentation (character ψ))
       ℓ u' (π (scalingDiagonal a)⁻¹ v)
@@ -59,8 +59,8 @@ theorem scaleFunctional_ne_zero (π : Representation ℂ (GeneralLinear n F) V)
     L (π (scalingDiagonal a) v)) he
   change ℓ v = 0
   change ℓ (π (scalingDiagonal a)⁻¹ (π (scalingDiagonal a) v)) = 0 at hz
-  simpa only [← Module.End.mul_apply, ← map_mul, inv_mul_cancel, map_one,
-    Module.End.one_apply] using hz
+  simpa only [← mul_apply_eq_comp, ← map_mul, inv_mul_cancel, map_one,
+    one_apply_eq_self] using hz
 
 /-- The model map is exactly `W(g) ↦ W(dₐ⁻¹ g)`, as in the change-of-character exercise. -/
 theorem modelMap_scaleFunctional (π : Representation ℂ (GeneralLinear n F) V)
@@ -69,6 +69,6 @@ theorem modelMap_scaleFunctional (π : Representation ℂ (GeneralLinear n F) V)
       fun g => (modelMap π ψ ℓ v).val ((scalingDiagonal a)⁻¹ * g) := by
   funext g
   change ℓ (π (scalingDiagonal a)⁻¹ (π g v)) = ℓ (π ((scalingDiagonal a)⁻¹ * g) v)
-  rw [map_mul, Module.End.mul_apply]
+  rw [map_mul, mul_apply_eq_comp]
 
 end FiniteGeneralLinear.Whittaker

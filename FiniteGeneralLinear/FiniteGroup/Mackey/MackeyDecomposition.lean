@@ -120,7 +120,7 @@ noncomputable def kernelValues (ρ : Representation k H V) (τ : Representation 
     MackeyKernel ρ τ →ₗ[k]
       (∀ q : DoubleCoset.Quotient (K : Set G) H, MackeyFiber ρ τ (cosetRepresentative q)) where
   toFun T q :=
-    { toLinearMap := T.1 (cosetRepresentative q)
+    { toLinearMap := T.val (cosetRepresentative q)
       isIntertwining' := by
         intro p
         exact (MackeyKernel.stabilizer_relation T p.val.1 p.val.2
@@ -180,10 +180,11 @@ noncomputable def kernelDecomposition (ρ : Representation k H V) (τ : Represen
     intro T
     apply Subtype.ext
     funext g
-    change τ (cosetFactorization H K g).val.1 ∘ₗ T.1 (cosetRepresentative (DoubleCoset.mk K H g)) ∘ₗ
-      ρ (cosetFactorization H K g).val.2 = T.1 g
+    change τ (cosetFactorization H K g).val.1 ∘ₗ
+      T.val (cosetRepresentative (DoubleCoset.mk K H g)) ∘ₗ
+        ρ (cosetFactorization H K g).val.2 = T.val g
     rw [← T.property]
-    exact congrArg T.1 (cosetFactorization H K g).property.symm
+    exact congrArg T.val (cosetFactorization H K g).property.symm
   right_inv := by
     intro L
     funext q

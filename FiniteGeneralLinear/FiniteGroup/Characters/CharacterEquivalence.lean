@@ -60,7 +60,7 @@ theorem representation_equiv_iff_character_eq (ρ : Representation k G V)
   · intro hchar
     suffices ∀ d, Module.finrank k V = d → Nonempty (ρ.Equiv σ) from this _ rfl
     intro d hd
-    induction d using Nat.strong_induction_on generalizing V W with | h d ih =>
+    induction d using Nat.strong_induction_on generalizing V W with | ind d ih =>
     cases subsingleton_or_nontrivial V with
     | inl hV =>
       let := hV

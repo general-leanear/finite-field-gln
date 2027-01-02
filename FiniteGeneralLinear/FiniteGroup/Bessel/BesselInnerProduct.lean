@@ -31,8 +31,8 @@ theorem invariantInnerProduct_character_action (u : H) (w : V) :
     B.inner v.val (ρ u.val w) = (χ u : ℂ) * B.inner v.val w := by
   have hu := (mem_characterSpace _ _ _).mp v.property u⁻¹
   have he := B.invariant u.val (ρ u.val⁻¹ v.val) w
-  simp only [← Module.End.mul_apply, ← map_mul, mul_inv_cancel, map_one,
-    Module.End.one_apply] at he
+  simp only [← mul_apply_eq_comp, ← map_mul, mul_inv_cancel, map_one,
+    one_apply_eq_self] at he
   rw [he, show ρ u.val⁻¹ v.val = (χ u⁻¹ : ℂ) • v.val from hu, B.smul_left]
   change star (χ u⁻¹ : ℂ) * B.inner v.val w = _
   rw [character_value_conj, map_inv, Units.val_inv_eq_inv_val, inv_inv]

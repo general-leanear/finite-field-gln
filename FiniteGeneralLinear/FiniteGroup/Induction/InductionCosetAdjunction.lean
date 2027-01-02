@@ -33,8 +33,8 @@ def leftAdjunctionCosetTerm
     let h : H := ⟨y * x⁻¹, hh⟩
     have hy : (h : G) * x = y := by simp [h, mul_assoc]
     have hf : f.val ((h : G) * x) = σ h (f.val x) := f.property h x
-    rw [← hy, mul_inv_rev, hf, B.isIntertwining, map_mul, Module.End.mul_apply]
-    simp [← Module.End.mul_apply, ← ρ.map_mul])
+    rw [← hy, mul_inv_rev, hf, B.isIntertwining, map_mul, mul_apply_eq_comp]
+    simp [← mul_apply_eq_comp, ← ρ.map_mul])
 
 /-- The coset summand evaluated at a representative. -/
 theorem leftAdjunctionCosetTerm_mk
@@ -54,7 +54,7 @@ theorem leftAdjunctionCosetTerm_translate
       ρ g (leftAdjunctionCosetTerm H σ ρ B f (rightCosetTranslation H g (rightCoset H x)))
     rw [rightCosetTranslation_mk, leftAdjunctionCosetTerm_mk, leftAdjunctionCosetTerm_mk]
     change ρ x⁻¹ (B (f.val (x * g))) = ρ g (ρ (x * g)⁻¹ (B (f.val (x * g))))
-    rw [← Module.End.mul_apply, ← ρ.map_mul]
+    rw [← mul_apply_eq_comp, ← ρ.map_mul]
     congr 2
     group
 

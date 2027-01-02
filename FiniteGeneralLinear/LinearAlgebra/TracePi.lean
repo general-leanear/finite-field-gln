@@ -27,7 +27,7 @@ theorem trace_pi_end [DecidableEq I] (A : Module.End K (I → V)) :
     apply LinearMap.ext
     intro f
     funext j
-    simp only [Module.End.one_apply, LinearMap.sum_apply, LinearMap.comp_apply,
+    simp only [one_apply_eq_self, LinearMap.sum_apply, LinearMap.comp_apply,
       LinearMap.proj_apply, LinearMap.single_apply, Finset.sum_apply]
     simp
   calc

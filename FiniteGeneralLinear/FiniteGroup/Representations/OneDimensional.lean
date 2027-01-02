@@ -34,7 +34,7 @@ theorem linearFunctional_injective_of_finrank_one
   apply (LinearMap.ker_eq_bot).mp
   rw [LinearMap.ker_eq_bot']
   intro w hw
-  obtain ⟨a, rfl⟩ := (finrank_eq_one_iff_of_nonzero' v hv0).mp hd w
+  obtain ⟨a, rfl⟩ := (finrank_eq_one_iff_of_ne_zero' v hv0).mp hd w
   rw [map_smul, smul_eq_mul] at hw
   rw [(mul_eq_zero.mp hw).resolve_right hv, zero_smul]
 

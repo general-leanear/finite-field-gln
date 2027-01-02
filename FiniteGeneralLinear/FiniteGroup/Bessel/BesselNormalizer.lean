@@ -67,19 +67,19 @@ theorem besselCoefficient_normalizer_right (g x : G) (e : H ≃* H)
       rw [hh]
       group
     change ρ u.val (ρ g v.val) = (χ u : k) • ρ g v.val
-    rw [← Module.End.mul_apply, ← ρ.map_mul, hrel, ρ.map_mul, Module.End.mul_apply]
+    rw [← mul_apply_eq_comp, ← ρ.map_mul, hrel, ρ.map_mul, mul_apply_eq_comp]
     have hh := (mem_characterSpace _ _ _).mp v.property (e.symm u)
     change ρ (e.symm u).val v.val = (χ (e.symm u) : k) • v.val at hh
     rw [hh, map_smul]
     have hc := hχ (e.symm u)
     simpa only [e.apply_symm_apply] using congrArg (fun z : kˣ => (z : k) • ρ g v.val) hc.symm
-  obtain ⟨a, ha⟩ := (finrank_eq_one_iff_of_nonzero' v hv0).mp hd ⟨ρ g v.val, hgv⟩
+  obtain ⟨a, ha⟩ := (finrank_eq_one_iff_of_ne_zero' v hv0).mp hd ⟨ρ g v.val, hgv⟩
   have hav : a • v.val = ρ g v.val := congrArg Subtype.val ha
   have hg : besselCoefficient ρ H χ g = a := by
     rw [besselCoefficient_eq_functional ρ H χ ℓ v hv hd g, ← hav, map_smul, hv,
       smul_eq_mul, mul_one]
   rw [besselCoefficient_eq_functional ρ H χ ℓ v hv hd (x * g), ρ.map_mul,
-    Module.End.mul_apply, ← hav, map_smul, map_smul, smul_eq_mul, ← hg,
+    mul_apply_eq_comp, ← hav, map_smul, map_smul, smul_eq_mul, ← hg,
     ← besselCoefficient_eq_functional ρ H χ ℓ v hv hd x]
 
 /-- Left translation by a character-preserving normalizer element multiplies the Bessel

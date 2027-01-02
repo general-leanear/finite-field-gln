@@ -71,7 +71,7 @@ theorem exists_externalTensorFirstEvaluation_ne_zero (ρ : Representation k G V)
   apply hv
   apply e.injective
   ext i
-  rw [map_zero, Finsupp.zero_apply]
+  rw [map_zero, zero_apply]
   change TensorProduct.equivFinsuppOfBasisRight b v i = 0
   rw [TensorProduct.equivFinsuppOfBasisRight_apply]
   exact hzero (b.coord i)

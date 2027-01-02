@@ -87,7 +87,7 @@ theorem coordinateMatrix_det (grade : Fin n → Fin r)
     have hrel : ¬ P.rel x.val y.val := by
       intro h
       exact (ne_of_lt (hgrade x.val y.val h)) hxy
-    simp [Matrix.toSquareBlock_def, coordinateMatrix, hrel,
+    simp [coordinateMatrix, hrel,
       Matrix.one_apply, Subtype.ext_iff]
   rw [he, Matrix.det_one]
 

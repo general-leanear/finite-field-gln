@@ -51,7 +51,7 @@ The trivial additive character is `0`, and Fourier normalizations use reciprocal
 square roots.
 
 Install Git, [elan](https://github.com/leanprover/elan), Bash and Python 3.11 or
-newer. Lean and Mathlib are pinned to `v4.36.0-rc1` in the
+newer. Lean and Mathlib are pinned to `v4.37.1` in the
 [toolchain](lean-toolchain), [configuration](lakefile.toml) and
 [manifest](lake-manifest.json). From this repository, run the following commands.
 
@@ -67,14 +67,14 @@ Keep module documentation and source references with each mathematical
 construction. First-party legal notices are centralized in [LICENSE](LICENSE).
 
 GitHub CI runs the complete checks on pushes to `main` and on pull requests.
-Pushing the `vinit` tag runs the release build and publishes Linux x86-64
-Lake caches in the `vinit` release, with checksums and exact dependency
+Pushing the `vinit-lean-4.37.1` tag runs the release build and publishes Linux x86-64
+Lake caches in the `vinit-lean-4.37.1` release, with checksums and exact dependency
 metadata. A matching push to `main` skips the duplicate build. Publishing uses GitHub's built-in token and needs no repository secrets.
 
 After cloning the released source, restore Mathlib and this library's cache with
 `lake exe cache get` and `lake build :release`. A downstream Git dependency
 prefers the matching release cache automatically. See
-[Lake release builds](https://lean-lang.org/doc/reference/4.36.0-rc1/Build-Tools-and-Distribution/Lake/#github-release-builds)
+[Lake release builds](https://lean-lang.org/doc/reference/4.37.1/Build-Tools-and-Distribution/Lake/#github-release-builds)
 for platform requirements and source-build fallback.
 
 These reference keys are used in module and declaration documentation.

@@ -31,10 +31,10 @@ noncomputable def coindProduct (φ : H →* G)
       ((Representation.coind φ ρ).prod (Representation.coind φ σ)) :=
   Representation.Equiv.mk
     { toFun := fun f =>
-        (⟨fun g => (f.1 g).1, fun h g => congrArg Prod.fst (f.2 h g)⟩,
-         ⟨fun g => (f.1 g).2, fun h g => congrArg Prod.snd (f.2 h g)⟩)
-      invFun := fun f => ⟨fun g => (f.1.1 g, f.2.1 g), fun h g =>
-        Prod.ext (f.1.2 h g) (f.2.2 h g)⟩
+        (⟨fun g => (f.val g).1, fun h g => congrArg Prod.fst (f.property h g)⟩,
+         ⟨fun g => (f.val g).2, fun h g => congrArg Prod.snd (f.property h g)⟩)
+      invFun := fun f => ⟨fun g => (f.1.val g, f.2.val g), fun h g =>
+        Prod.ext (f.1.property h g) (f.2.property h g)⟩
       left_inv := by intro f; rfl
       right_inv := by intro f; rfl
       map_add' := by intros; rfl
@@ -54,20 +54,20 @@ def coindTransitivity (φ : H →* K) (ψ : K →* G) (ρ : Representation k H V
     (Representation.coind ψ (Representation.coind φ ρ)).Equiv
       (Representation.coind (ψ.comp φ) ρ) :=
   Representation.Equiv.mk
-    { toFun := fun f => ⟨fun g => (f.1 g).1 1, by
+    { toFun := fun f => ⟨fun g => (f.val g).val 1, by
         intro h g
-        change (f.1 (ψ (φ h) * g)).1 1 = ρ h ((f.1 g).1 1)
-        rw [f.2 (φ h) g]
-        change (f.1 g).1 (1 * φ h) = _
-        simpa using (f.1 g).2 h 1⟩
-      invFun := fun f => ⟨fun g => ⟨fun a => f.1 (ψ a * g), by
+        change (f.val (ψ (φ h) * g)).val 1 = ρ h ((f.val g).val 1)
+        rw [f.property (φ h) g]
+        change (f.val g).val (1 * φ h) = _
+        simpa using (f.val g).property h 1⟩
+      invFun := fun f => ⟨fun g => ⟨fun a => f.val (ψ a * g), by
         intro h a
         simp only [map_mul, mul_assoc]
-        exact f.2 h (ψ a * g)⟩, by
+        exact f.property h (ψ a * g)⟩, by
           intro a g
           apply Subtype.ext
           funext b
-          change f.1 (ψ b * (ψ a * g)) = f.1 (ψ (b * a) * g)
+          change f.val (ψ b * (ψ a * g)) = f.val (ψ (b * a) * g)
           simp [mul_assoc]⟩
       left_inv := by
         intro f
@@ -75,9 +75,9 @@ def coindTransitivity (φ : H →* K) (ψ : K →* G) (ρ : Representation k H V
         funext g
         apply Subtype.ext
         funext a
-        change (f.1 (ψ a * g)).1 1 = (f.1 g).1 a
-        rw [f.2 a g]
-        change (f.1 g).1 (1 * a) = _
+        change (f.val (ψ a * g)).val 1 = (f.val g).val a
+        rw [f.property a g]
+        change (f.val g).val (1 * a) = _
         simp
       right_inv := by intro f; apply Subtype.ext; funext g; simp
       map_add' := by intros; rfl

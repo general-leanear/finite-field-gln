@@ -122,7 +122,7 @@ theorem besselCoefficient_eq_functional
   have hp : characterProjection (ρ.comp H.subtype) χ = ℓ.toLinearMap.smulRight v.val := by
     apply LinearMap.ext
     intro w
-    obtain ⟨c, hc⟩ := (finrank_eq_one_iff_of_nonzero' v hv0).mp hd
+    obtain ⟨c, hc⟩ := (finrank_eq_one_iff_of_ne_zero' v hv0).mp hd
       (projectCharacterSpace (ρ.comp H.subtype) χ w)
     have he := congrArg (fun x : characterSpace (ρ.comp H.subtype) χ => ℓ x.val) hc
     change ℓ (c • v.val) = ℓ (characterProjection (ρ.comp H.subtype) χ w) at he

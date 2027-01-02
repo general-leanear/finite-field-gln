@@ -104,8 +104,8 @@ theorem parabolic_supported_monomial_antitone (μ : Composition n)
     have he := rootElement_monomial w d i.castSucc i.succ (by simp) hwi x
     change a.val * monomial w d = monomial w d * b.val at he
     change f.val.val (a.val * monomial w d) = inflate μ σ a' (f.val.val (monomial w d)) at hl
-    rw [ha, Module.End.one_apply, he] at hl
-    simp only [Subgroup.coe_one, one_mul, map_one, Module.End.one_apply] at hr
+    rw [ha, one_apply_eq_self, he] at hl
+    simp only [Subgroup.coe_one, one_mul, map_one, one_apply_eq_self] at hr
     have hc : (character ψ b : ℂ) = ψ x := by
       rw [character_val, simpleRootSum_rootElement]
       simp

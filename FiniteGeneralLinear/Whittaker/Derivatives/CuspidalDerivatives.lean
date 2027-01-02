@@ -153,7 +153,7 @@ theorem IsMirabolicCuspidal.phiMinus (ψ : AddChar F ℂ)
     π g v.val = π (radicalEmbedding
         (Multiplicative.ofAdd (fun i => g.val.val i.castSucc (Fin.last (n + 1)))))
         (π (mirabolicSection (mirabolicQuotient g)) v.val) := by
-      rw [← Module.End.mul_apply, ← π.map_mul, mirabolic_factor]
+      rw [← mul_apply_eq_comp, ← π.map_mul, mirabolic_factor]
     _ = v.val := by rw [hs, hr]
 
 /-- Cuspidality keeps a nonzero character derivative at every nonterminal step. -/

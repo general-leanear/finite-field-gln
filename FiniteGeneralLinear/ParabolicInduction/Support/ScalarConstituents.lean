@@ -49,16 +49,16 @@ theorem equiv_character_of_borelFunctional
     ext v
     simp only [ρ', determinantTwist, characterTwist_apply, determinantCharacter,
       MonoidHom.comp_apply, MonoidHom.inv_apply, Units.val_inv_eq_inv_val,
-      Module.End.one_apply]
+      one_apply_eq_self]
     change ρ g = (α (Matrix.GeneralLinearGroup.det g) : ℂ) • 1 at he
-    rw [he, LinearMap.smul_apply, Module.End.one_apply, smul_smul,
+    rw [he, LinearMap.smul_apply, one_apply_eq_self, smul_smul,
       inv_mul_cancel₀ (Units.ne_zero _), one_smul]
   have hρ (g : GeneralLinear n F) (v : V) :
       ρ g v = (α (Matrix.GeneralLinearGroup.det g) : ℂ) • v := by
     have he := congrArg (fun f : GeneralLinear n F →* Units (Module.End ℂ V) =>
       (f g).val v) hh
     simp only [Representation.asGroupHom_apply, MonoidHom.one_apply, Units.val_one,
-      Module.End.one_apply, ρ', determinantTwist, characterTwist_apply,
+      one_apply_eq_self, ρ', determinantTwist, characterTwist_apply,
       determinantCharacter, MonoidHom.comp_apply, MonoidHom.inv_apply,
       Units.val_inv_eq_inv_val] at he
     have he' := congrArg (fun w => (α (Matrix.GeneralLinearGroup.det g) : ℂ) • w) he

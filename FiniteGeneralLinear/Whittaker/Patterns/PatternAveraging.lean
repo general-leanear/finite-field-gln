@@ -75,7 +75,7 @@ theorem sumTranslate_remove_root (π : Representation ℂ (GeneralLinear n F) V)
   let := Fintype.ofFinite (P.subgroup (F := F))
   let := Fintype.ofFinite ((P.remove i j hij).subgroup (F := F))
   rw [sumTranslate, P.sum_remove_root i j hne hij hroot (fun g => π g v)]
-  simp only [sumTranslate, map_sum, π.map_mul, Module.End.mul_apply]
+  simp only [sumTranslate, map_sum, π.map_mul, mul_apply_eq_comp]
 
 theorem sumTranslate_eq_self_of_no_roots (hP : ∀ i j, ¬ P.rel i j)
     (π : Representation ℂ (GeneralLinear n F) V) (v : V) : P.sumTranslate π v = v := by

@@ -254,7 +254,7 @@ theorem invariants_eq_bot_of_isCuspidal (D : BlockDecomposition n)
     rw [Units.val_one, one_smul, ← hpu]
     calc
       ρ p.val (ρ w⁻¹ v) = ρ w⁻¹ (ρ (w * p.val * w⁻¹) v) := by
-        simp only [map_mul, Module.End.mul_apply]
+        simp only [map_mul, mul_apply_eq_comp]
         simp
       _ = ρ w⁻¹ v := congrArg (ρ w⁻¹) hv'
   have hz : ρ w⁻¹ v = 0 := by

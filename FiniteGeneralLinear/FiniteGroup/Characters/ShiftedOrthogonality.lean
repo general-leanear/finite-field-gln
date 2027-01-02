@@ -15,6 +15,7 @@ variable {k G V W : Type*} [Field k] [CharZero k] [IsAlgClosed k]
   [AddCommGroup V] [Module k V] [Module.Finite k V]
   [AddCommGroup W] [Module k W] [Module.Finite k W]
 
+omit [Module.Finite k W] in
 open Classical in
 /-- Translating one character in Schur orthogonality gives its value divided by its degree.
 

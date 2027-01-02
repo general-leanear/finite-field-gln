@@ -93,9 +93,9 @@ theorem matrixCoefficient_orthogonality (ρ : Representation K G V)
       (Fintype.card G : K) / (Module.finrank K V : K) * φ v * ψ w := by
   have he := congrArg (fun A : Module.End K V => φ (A v))
     (conjugationSum_eq_scalar ρ (ψ.smulRight w))
-  simp only [conjugationSum_toLinearMap, LinearMap.sum_apply, Module.End.mul_apply,
+  simp only [conjugationSum_toLinearMap, LinearMap.sum_apply, mul_apply_eq_comp,
     LinearMap.smulRight_apply, map_sum, map_smul, LinearMap.trace_smulRight,
-    LinearMap.smul_apply, Module.End.one_apply, smul_eq_mul] at he
+    LinearMap.smul_apply, one_apply_eq_self, smul_eq_mul] at he
   calc
     _ = ∑ g : G, ψ (ρ g⁻¹ v) * φ (ρ g w) :=
       Finset.sum_congr rfl (fun _ _ => mul_comm _ _)

@@ -37,7 +37,7 @@ def productCommutingAction (ρ : Representation k (G × H) V) (h : H) :
   isIntertwining' g := by
     ext v
     change ρ (1, h) (ρ (g, 1) v) = ρ (g, 1) (ρ (1, h) v)
-    simp [← Module.End.mul_apply, ← map_mul]
+    simp [← mul_apply_eq_comp, ← map_mul]
 
 /-- The action of `H` on `Hom_G(σ,ρ|_G)`. -/
 def multiplicityRepresentation (σ : Representation k G U) (ρ : Representation k (G × H) V) :
@@ -52,7 +52,7 @@ def multiplicityRepresentation (σ : Representation k G U) (ρ : Representation 
   map_mul' h l := by
     ext A v
     change ρ (1, h * l) (A v) = ρ (1, h) (ρ (1, l) (A v))
-    simp [← Module.End.mul_apply, ← map_mul]
+    simp [← mul_apply_eq_comp, ← map_mul]
 
 @[simp]
 theorem multiplicityRepresentation_apply (σ : Representation k G U)
@@ -77,7 +77,7 @@ def productEvaluation (σ : Representation k G U) (ρ : Representation k (G × H
     change j (τ h w) (σ g u) = ρ (g, h) (j w u)
     rw [j.isIntertwining, multiplicityRepresentation_apply, (j w).isIntertwining]
     change ρ (1, h) (ρ (g, 1) (j w u)) = ρ (g, h) (j w u)
-    simp [← Module.End.mul_apply, ← map_mul]
+    simp [← mul_apply_eq_comp, ← map_mul]
 
 @[simp]
 theorem productEvaluation_tmul (σ : Representation k G U) (ρ : Representation k (G × H) V)

@@ -66,8 +66,8 @@ theorem mirabolicSign_mem_phiMinus (ψ : AddChar F ℂ)
   have he : radicalEmbedding x * mirabolicSign (n + 1) =
       mirabolicSign (n + 1) * radicalEmbedding (Multiplicative.ofAdd (-x.toAdd)) :=
     radical_mirabolicSign x.toAdd
-  rw [← Module.End.mul_apply, ← π.map_mul, he,
-    π.map_mul, Module.End.mul_apply]
+  rw [← mul_apply_eq_comp, ← π.map_mul, he,
+    π.map_mul, mul_apply_eq_comp]
   rw [(mem_phiMinusSpace_iff ψ π v.val).mp v.property, map_smul]
   rfl
 
@@ -81,12 +81,12 @@ def phiMinusSignLinearEquiv (ψ : AddChar F ℂ)
       left_inv := fun v => by
         apply Subtype.ext
         change π (mirabolicSign (n + 1)) (π (mirabolicSign (n + 1)) v.val) = v.val
-        rw [← Module.End.mul_apply, ← π.map_mul, mirabolicSign_mul_self, π.map_one]
+        rw [← mul_apply_eq_comp, ← π.map_mul, mirabolicSign_mul_self, π.map_one]
         rfl
       right_inv := fun v => by
         apply Subtype.ext
         change π (mirabolicSign (n + 1)) (π (mirabolicSign (n + 1)) v.val) = v.val
-        rw [← Module.End.mul_apply, ← π.map_mul, mirabolicSign_mul_self, π.map_one]
+        rw [← mul_apply_eq_comp, ← π.map_mul, mirabolicSign_mul_self, π.map_one]
         rfl
       map_add' := fun v w => Subtype.ext (map_add _ _ _)
       map_smul' := fun c v => Subtype.ext (map_smul _ _ _) }
@@ -106,7 +106,7 @@ theorem phiMinusSignLinearEquiv_intertwining (ψ : AddChar F ℂ)
     _ = π (mirabolicSign (n + 1)) (π (mirabolicSection g.val) v.val) :=
       congrArg (π (mirabolicSign (n + 1))) (phiMinus_apply ψ π g v)
     _ = π (mirabolicSection g.val) (π (mirabolicSign (n + 1)) v.val) := by
-      rw [← Module.End.mul_apply, ← π.map_mul, ← Module.End.mul_apply, ← π.map_mul,
+      rw [← mul_apply_eq_comp, ← π.map_mul, ← mul_apply_eq_comp, ← π.map_mul,
         mirabolicSign_section]
     _ = _ := (phiMinus_apply (-ψ) π g (phiMinusSignLinearEquiv ψ π v)).symm
 

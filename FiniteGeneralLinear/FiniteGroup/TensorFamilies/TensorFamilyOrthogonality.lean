@@ -85,7 +85,7 @@ theorem sum_externalTensor_inversePair [Finite I] (ρ : Representation K G W)
       (PiTensorProduct.reindex K (fun _ : I => W) (Equiv.swap a b)).toLinearMap)
         (PiTensorProduct.tprod K v)
   simp only [LinearMap.sum_apply, PiTensorProduct.map_tprod, LinearMap.smul_apply,
-    LinearEquiv.coe_coe, PiTensorProduct.reindex_tprod]
+    LinearEquiv.coe_toLinearMap, PiTensorProduct.reindex_tprod]
   apply tensorFamilyFunctional_ext
   intro φ
   simp only [map_sum, map_smul, tensorFamilyFunctional_tprod, smul_eq_mul]
@@ -101,7 +101,7 @@ theorem sum_externalTensor_inversePair [Finite I] (ρ : Representation K G W)
       obtain ⟨hjb, hj⟩ := Finset.mem_erase.mp hj
       obtain ⟨hja, _⟩ := Finset.mem_erase.mp hj
       simp only [inversePairElement, ite_eq_right hja, ite_eq_right hjb, map_one,
-        Module.End.one_apply]
+        one_apply_eq_self]
     rw [hrest]
     simp only [inversePairElement, ite_true, ite_eq_right hne.symm]
   have hswap : (∏ j : I, φ j (v ((Equiv.swap a b).symm j))) =

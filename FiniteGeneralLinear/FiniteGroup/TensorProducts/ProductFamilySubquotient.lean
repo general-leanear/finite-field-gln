@@ -81,7 +81,7 @@ theorem irreducible_subquotient_productFamily [Finite I]
       (ρ' : ∀ j, Representation k G (M' j)), Fintype.card J = n →
         IsSubquotient π (productFamilyRepresentation ρ') → ∃ j, IsSubquotient π (ρ' j) := by
     induction n using Nat.strong_induction_on with
-    | h n ih =>
+    | ind n ih =>
       intro J M' _ _ _ ρ' hn h
       by_cases hJ : Nonempty J
       · let j := Classical.choice hJ

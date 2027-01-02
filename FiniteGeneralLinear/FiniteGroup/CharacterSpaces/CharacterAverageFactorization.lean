@@ -52,7 +52,7 @@ theorem functional_characterProjection_factorization_weighted (φ : Module.Dual 
     have ht (h : H) (y : Y) :
         (χ (e (h, y)) : K)⁻¹ * φ (ρ (e (h, y)).val v) =
           (χ (Subgroup.inclusion hYS y) : K)⁻¹ * φ (ρ y.val v) := by
-      rw [hchar, he, ρ.map_mul, Module.End.mul_apply, hφ, Units.val_mul, mul_inv_rev]
+      rw [hchar, he, ρ.map_mul, mul_apply_eq_comp, hφ, Units.val_mul, mul_inv_rev]
       field_simp
     simp_rw [ht]
     simp
@@ -83,7 +83,7 @@ theorem functional_characterProjection_factorization (φ : Module.Dual K V)
     rw [← Equiv.sum_comp e, Fintype.sum_prod_type]
     have ht (h : H) (y : Y) :
         (χ (e (h, y)) : K)⁻¹ * φ (ρ (e (h, y)).val v) = φ (ρ y.val v) := by
-      rw [hchar, he, ρ.map_mul, Module.End.mul_apply, hφ,
+      rw [hchar, he, ρ.map_mul, mul_apply_eq_comp, hφ,
         ← mul_assoc, inv_mul_cancel₀ (χ (Subgroup.inclusion hHS h)).ne_zero, one_mul]
     simp_rw [ht]
     simp

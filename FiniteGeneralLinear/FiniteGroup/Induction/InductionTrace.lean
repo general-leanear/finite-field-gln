@@ -42,7 +42,7 @@ theorem inducedSpaceCosetEquiv_symm_single (q : RightCosets H) (v : V) :
   · subst r
     rw [mul_inv_cancel, Pi.single_eq_same]
     have he := inductionDelta_apply_mem ρ v (1 : H)
-    simpa only [OneMemClass.coe_one, map_one, Module.End.one_apply] using he.symm
+    simpa only [OneMemClass.coe_one, map_one, one_apply_eq_self] using he.symm
   · have hn : r.out * q.out⁻¹ ∉ H := by
       intro h
       have he : rightCoset H r.out = rightCoset H q.out :=

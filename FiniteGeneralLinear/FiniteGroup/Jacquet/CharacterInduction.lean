@@ -55,7 +55,7 @@ theorem inductionDelta_mem_jacquet (v : V) :
     have hgu : (inductionDelta τ v).val (g * u.val) =
         τ (g' * Subgroup.inclusion hNH u) v :=
       inductionDelta_apply_mem τ v (g' * Subgroup.inclusion hNH u)
-    rw [hgu, hg', τ.map_mul, Module.End.mul_apply, hτ, map_smul]
+    rw [hgu, hg', τ.map_mul, mul_apply_eq_comp, hτ, map_smul]
   · have hgu : g * u.val ∉ H := fun h => hg ((H.mul_mem_cancel_right (hNH u.property)).mp h)
     rw [inductionDelta_apply_not_mem _ _ _ hgu, inductionDelta_apply_not_mem _ _ _ hg,
       smul_zero]

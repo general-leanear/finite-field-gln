@@ -32,7 +32,7 @@ theorem exists_cuspidal_inducing_data_matrix {d : ℕ}
     (ρ : Representation k (GeneralLinear n F) (Fin d → k))
     [Representation.IsIrreducible ρ] : ∃ D : CuspidalData F k n, D.Supports ρ := by
   classical
-  induction n using Nat.strong_induction_on generalizing d with | h n ih =>
+  induction n using Nat.strong_induction_on generalizing d with | ind n ih =>
   by_cases hn : n = 0
   · subst n
     exact ⟨CuspidalData.empty, CuspidalData.empty_supports ρ⟩

@@ -99,7 +99,7 @@ theorem phiMinus_fixed_rectangle (ψ : AddChar F ℂ)
     ρ g v.val = ρ (radicalEmbedding
         (Multiplicative.ofAdd (fun i => g.val.val i.castSucc (Fin.last (m + 1)))))
         (ρ (mirabolicSection (mirabolicQuotient g)) v.val) := by
-      rw [← Module.End.mul_apply, ← ρ.map_mul, mirabolic_factor]
+      rw [← mul_apply_eq_comp, ← ρ.map_mul, mirabolic_factor]
     _ = v.val := by rw [hs, hr]
 
 /-- The embedding data persist at the next character-derivative stage. -/

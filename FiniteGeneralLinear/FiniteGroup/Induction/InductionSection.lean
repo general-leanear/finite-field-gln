@@ -63,7 +63,7 @@ def inductionRestrictSection (q : P →* G) (s : G →* P) (hqs : ∀ g, q (s g)
         rw [q.map_mul, hf]
         change ρ (r (h.val * p))
           (ρ (subgroupSection q s hqs H ⟨q h.val, h.property⟩) (f.val (q p))) = _
-        rw [← Module.End.mul_apply, ← ρ.map_mul, hr, ρ.map_mul, Module.End.mul_apply]⟩
+        rw [← mul_apply_eq_comp, ← ρ.map_mul, hr, ρ.map_mul, mul_apply_eq_comp]⟩
       map_add' := by intros; apply Subtype.ext; funext p; exact (ρ (r p)).map_add _ _
       map_smul' := by intros; apply Subtype.ext; funext p; exact (ρ (r p)).map_smul _ _ }
   refine Representation.Equiv.mk

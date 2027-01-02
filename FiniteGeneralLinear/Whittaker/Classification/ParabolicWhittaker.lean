@@ -118,27 +118,27 @@ def leviWhittakerOppositeEquiv (μ : Composition n)
       characterSpace (σ.comp (leviUnipotentHom μ)) (leviCharacter μ ψ) where
   toFun v := ⟨σ (leviLongWeyl μ) v.val, (mem_characterSpace _ _ _).mpr (fun u => by
     change σ (leviUnipotentHom μ u) (σ (leviLongWeyl μ) v.val) = _
-    rw [← Module.End.mul_apply, ← σ.map_mul, leviUnipotent_longWeyl,
-      σ.map_mul, Module.End.mul_apply]
+    rw [← mul_apply_eq_comp, ← σ.map_mul, leviUnipotent_longWeyl,
+      σ.map_mul, mul_apply_eq_comp]
     have hv := (mem_characterSpace _ _ _).mp v.property u
     change σ (leviLowerUnipotentHom μ u) v.val = _ at hv
     rw [hv, map_smul])⟩
   invFun v := ⟨σ (leviLongWeyl μ) v.val, (mem_characterSpace _ _ _).mpr (fun u => by
     change σ (leviLowerUnipotentHom μ u) (σ (leviLongWeyl μ) v.val) = _
-    rw [← Module.End.mul_apply, ← σ.map_mul, leviLowerUnipotent_longWeyl,
-      σ.map_mul, Module.End.mul_apply]
+    rw [← mul_apply_eq_comp, ← σ.map_mul, leviLowerUnipotent_longWeyl,
+      σ.map_mul, mul_apply_eq_comp]
     have hv := (mem_characterSpace _ _ _).mp v.property u
     change σ (leviUnipotentHom μ u) v.val = _ at hv
     rw [hv, map_smul])⟩
   left_inv v := by
     apply Subtype.ext
     change σ (leviLongWeyl μ) (σ (leviLongWeyl μ) v.val) = v.val
-    rw [← Module.End.mul_apply, ← σ.map_mul, leviLongWeyl_mul_self, σ.map_one]
+    rw [← mul_apply_eq_comp, ← σ.map_mul, leviLongWeyl_mul_self, σ.map_one]
     rfl
   right_inv v := by
     apply Subtype.ext
     change σ (leviLongWeyl μ) (σ (leviLongWeyl μ) v.val) = v.val
-    rw [← Module.End.mul_apply, ← σ.map_mul, leviLongWeyl_mul_self, σ.map_one]
+    rw [← mul_apply_eq_comp, ← σ.map_mul, leviLongWeyl_mul_self, σ.map_one]
     rfl
   map_add' v w := Subtype.ext (map_add _ _ _)
   map_smul' c v := Subtype.ext (map_smul _ _ _)

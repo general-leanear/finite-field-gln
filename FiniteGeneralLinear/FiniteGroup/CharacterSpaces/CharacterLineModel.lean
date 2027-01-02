@@ -68,7 +68,7 @@ theorem characterFunctionalModel_eq
     characterFunctionalModel ρ H χ ℓ = characterFunctionalModel ρ H χ m := by
   have hf : Module.finrank k (CharacterFunctionals ρ H χ) = 1 :=
     (finrank_characterFunctionals _ _).trans hd
-  obtain ⟨a, ha⟩ := (finrank_eq_one_iff_of_nonzero' ℓ hℓ).mp hf m
+  obtain ⟨a, ha⟩ := (finrank_eq_one_iff_of_ne_zero' ℓ hℓ).mp hf m
   have ha0 : a ≠ 0 := by intro hz; apply hm; rw [← ha, hz, zero_smul]
   have he : characterFunctionalModelMap ρ H χ m = a • characterFunctionalModelMap ρ H χ ℓ := by
     rw [← ha]
@@ -160,7 +160,7 @@ theorem besselCoefficient_model_unique [Fintype H] [Representation.IsIrreducible
     exact (mem_characterSpace _ _ _).mp hu u
   have hnorm : ℓ v = 1 := by
     have h := congrArg (fun f => f.val 1) hv
-    simpa only [characterFunctionalModelMap_apply, map_one, Module.End.one_apply, hone] using h
+    simpa only [characterFunctionalModelMap_apply, map_one, one_apply_eq_self, hone] using h
   funext g
   exact (congrArg (fun f => f.val g) hv).symm.trans
     (besselCoefficient_eq_functional ρ H χ ℓ ⟨v, heig⟩ hnorm hd g).symm

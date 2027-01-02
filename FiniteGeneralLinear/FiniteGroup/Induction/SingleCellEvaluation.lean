@@ -41,7 +41,7 @@ def characterCellEvaluation (w : G) :
   toFun f := ⟨f.val.val w, fun a b he => by
     have hb := inducedEigen_bicovariant τ χ f 1 b w
     rw [← f.val.property a w, show H.subtype a = a.val from rfl, he]
-    simpa only [Subgroup.coe_one, one_mul, τ.map_one, Module.End.one_apply] using hb⟩
+    simpa only [Subgroup.coe_one, one_mul, τ.map_one, one_apply_eq_self] using hb⟩
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
 
@@ -97,7 +97,7 @@ theorem characterCellExtend_covariant (w : G) (v : characterCell τ χ w)
     have he : a.val * (a'.val * w * b'.val) * b.val =
         (a * a').val * w * (b' * b).val := by simp [mul_assoc]
     rw [he, characterCellExtend_at, characterCellExtend_at]
-    simp only [χ.map_mul, Units.val_mul, τ.map_mul, Module.End.mul_apply,
+    simp only [χ.map_mul, Units.val_mul, τ.map_mul, mul_apply_eq_comp,
       map_smul, mul_smul]
     exact smul_comm _ _ _
   · have hgg : a.val * g * b.val ∉ DoubleCoset.doubleCoset w H K := by

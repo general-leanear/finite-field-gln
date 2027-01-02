@@ -52,17 +52,17 @@ variable [Fintype (RightCosets H)]
 coset representatives. Unlike the sum over the whole group, this formula does
 not multiply the function by the subgroup order. -/
 theorem modularInduction_reconstruction (ρ : Representation k H V) (f : InducedSpace H ρ) :
-    ∑ q : RightCosets H, induced H ρ q.out⁻¹ (inductionDelta ρ (f.1 q.out)) = f := by
+    ∑ q : RightCosets H, induced H ρ q.out⁻¹ (inductionDelta ρ (f.val q.out)) = f := by
   classical
   apply (inducedSpaceCosetEquiv H ρ).injective
   funext q
-  change (∑ r : RightCosets H, induced H ρ r.out⁻¹ (inductionDelta ρ (f.1 r.out))).1 q.out =
-    f.1 q.out
+  change (∑ r : RightCosets H, induced H ρ r.out⁻¹ (inductionDelta ρ (f.val r.out))).val q.out =
+    f.val q.out
   simp only [Submodule.coe_sum, Finset.sum_apply]
   rw [Finset.sum_eq_single q]
-  · change (inductionDelta ρ (f.1 q.out)).1 (q.out * q.out⁻¹) = f.1 q.out
+  · change (inductionDelta ρ (f.val q.out)).val (q.out * q.out⁻¹) = f.val q.out
     rw [mul_inv_cancel]
-    simpa using inductionDelta_apply_mem ρ (f.1 q.out) (1 : H)
+    simpa using inductionDelta_apply_mem ρ (f.val q.out) (1 : H)
   · intro r _ hr
     have hm : q.out * r.out⁻¹ ∉ H := by
       intro hm
@@ -70,8 +70,8 @@ theorem modularInduction_reconstruction (ρ : Representation k H V) (f : Induced
       have he : rightCoset H r.out = rightCoset H q.out :=
         Quotient.sound (QuotientGroup.rightRel_apply.mpr hm)
       simpa only [rightCoset, Quotient.out_eq'] using he
-    change (inductionDelta ρ (f.1 r.out)).1 (q.out * r.out⁻¹) = 0
-    exact inductionDelta_apply_not_mem ρ (f.1 r.out) _ hm
+    change (inductionDelta ρ (f.val r.out)).val (q.out * r.out⁻¹) = 0
+    exact inductionDelta_apply_not_mem ρ (f.val r.out) _ hm
   · simp
 
 end FiniteGeneralLinear

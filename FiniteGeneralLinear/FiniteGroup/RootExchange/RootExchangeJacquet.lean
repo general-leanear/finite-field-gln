@@ -74,7 +74,7 @@ theorem jacquet_commutesUpTo (c : X →* Y →* kˣ)
     ρ y (ρ x v.val) = ρ ((y : G) * x) v.val := by simp
     _ = ρ ((x : G) * y * z) v.val := by rw [hmul]
     _ = (c x y : k) • ρ x (ρ y v.val) := by
-      simp only [map_mul, Module.End.mul_apply, v.property z, hχ, map_smul]
+      simp only [map_mul, mul_apply_eq_comp, v.property z, hχ, map_smul]
 
 /-- The common `C,χ` eigenspace with a subgroup acting trivially. -/
 def jointJacquet (K : Subgroup G) : Submodule k V :=
@@ -129,7 +129,7 @@ theorem jacquet_eq_jointJacquet (K B : Subgroup G) (χB : Character k B)
     have hb' : b = Subgroup.inclusion hCB c * Subgroup.inclusion hKB g :=
       Subtype.ext hb
     have hvK : ρ g v = v := by simpa using hv.2 g
-    rw [hb, map_mul, Module.End.mul_apply, hvK, hv.1 c, hb', map_mul, hχC, hχK, mul_one]
+    rw [hb, map_mul, mul_apply_eq_comp, hvK, hv.1 c, hb', map_mul, hχC, hχK, mul_one]
 
 end Subgroups
 

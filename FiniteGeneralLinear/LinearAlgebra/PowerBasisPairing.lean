@@ -45,7 +45,7 @@ theorem powerBasisTop_pow (b : PowerBasis K A) (m : ℕ) (hm : m < b.dim) :
   rw [dite_eq_left hd]
   change b.basis.repr (b.gen ^ m) _ = _
   rw [← b.basis_eq_pow ⟨m, hm⟩, Basis.repr_self]
-  simp only [Finsupp.single_apply, Fin.ext_iff]
+  simp only [Finsupp.single_apply, Fin.ext_iff, eq_comm]
 
 theorem powerBasisPairing_nondegenerate (b : PowerBasis K A) :
     (powerBasisPairing b).Nondegenerate := by

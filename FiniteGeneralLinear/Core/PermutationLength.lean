@@ -169,7 +169,7 @@ theorem length_induction {P : Equiv.Perm (Fin (n + 1)) → Prop}
       w.symm i.castSucc < w.symm i.succ → P w → P (adjacent i * w))
     (w : Equiv.Perm (Fin (n + 1))) : P w := by
   induction hlen : length w using Nat.strong_induction_on generalizing w with
-  | h m ih =>
+  | ind m ih =>
     by_cases hw : w = 1
     · simpa only [hw] using one
     · obtain ⟨i, hi⟩ := exists_adjacent_descent w hw

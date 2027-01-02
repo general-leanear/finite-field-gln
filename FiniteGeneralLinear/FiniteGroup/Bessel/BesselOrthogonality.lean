@@ -19,7 +19,7 @@ namespace FiniteGeneralLinear
 variable {k G V W : Type*} [Field k] [CharZero k] [IsAlgClosed k]
   [Group G] [Fintype G]
   [AddCommGroup V] [Module k V] [Module.Finite k V]
-  [AddCommGroup W] [Module k W] [Module.Finite k W]
+  [AddCommGroup W] [Module k W]
   (ρ : Representation k G V) (σ : Representation k G W)
   [Representation.IsIrreducible ρ] [Representation.IsIrreducible σ]
   (H : Subgroup G) [Fintype H] (χ : Character k H)

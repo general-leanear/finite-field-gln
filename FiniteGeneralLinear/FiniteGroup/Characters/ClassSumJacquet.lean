@@ -68,7 +68,7 @@ theorem sum_representation_eq_quotient_of_averages
     apply Finset.sum_congr rfl
     intro g _
     change f ((g * u.val.val⁻¹) * u.val.val) • ρ (g * u.val.val⁻¹) v = _
-    rw [inv_mul_cancel_right, map_mul, Module.End.mul_apply]
+    rw [inv_mul_cancel_right, map_mul, mul_apply_eq_comp]
     exact congrArg (fun w => f g • ρ g w) (hv u⁻¹)
   have hmean :
       (∑ g : G, (∑ u : p.ker, f (g * u.val.val)) • ρ g v) =
@@ -97,7 +97,7 @@ theorem sum_representation_eq_quotient_of_averages
       have hu : p u.val = 1 := u.property
       rw [map_mul, hs, hu, mul_one]
       change b l • ρ ((s l).val * u.val.val) v = _
-      rw [map_mul, Module.End.mul_apply, hv u]
+      rw [map_mul, mul_apply_eq_comp, hv u]
     simp only [splitKernelEquiv, Equiv.coe_fn_mk, ht, Finset.sum_const, Finset.card_univ,
       ← Nat.cast_smul_eq_nsmul k]
     exact (Finset.smul_sum).symm

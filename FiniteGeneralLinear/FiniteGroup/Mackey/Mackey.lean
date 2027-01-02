@@ -46,16 +46,16 @@ namespace MackeyKernel
 variable {ρ : Representation k H V} {τ : Representation k K W}
 
 theorem left_covariance (T : MackeyKernel ρ τ) (a : K) (g : G) :
-    T.1 (a * g) = τ a ∘ₗ T.1 g := by
-  simpa [Module.End.one_eq_id] using T.2 a 1 g
+    T.val (a * g) = τ a ∘ₗ T.val g := by
+  simpa [Module.End.one_eq_id] using T.property a 1 g
 
 theorem right_covariance (T : MackeyKernel ρ τ) (b : H) (g : G) :
-    T.1 (g * b) = T.1 g ∘ₗ ρ b := by
-  simpa [Module.End.one_eq_id] using T.2 1 b g
+    T.val (g * b) = T.val g ∘ₗ ρ b := by
+  simpa [Module.End.one_eq_id] using T.property 1 b g
 
 /-- Remark 2.8: evaluation intertwines the two actions on a double-coset stabilizer. -/
 theorem stabilizer_relation (T : MackeyKernel ρ τ) (a : K) (b : H) (g : G)
-    (h : (a : G) * g = g * b) : τ a ∘ₗ T.1 g = T.1 g ∘ₗ ρ b := by
+    (h : (a : G) * g = g * b) : τ a ∘ₗ T.val g = T.val g ∘ₗ ρ b := by
   rw [← MackeyKernel.left_covariance T, h, MackeyKernel.right_covariance T]
 
 end MackeyKernel
@@ -88,22 +88,22 @@ noncomputable def inductionDelta (ρ : Representation k H V) : V →ₗ[k] Induc
 
 @[simp]
 theorem inductionDelta_apply_mem (ρ : Representation k H V) (v : V) (h : H) :
-    (inductionDelta ρ v).1 h = ρ h v := by simp [inductionDelta]
+    (inductionDelta ρ v).val h = ρ h v := by simp [inductionDelta]
 
 @[simp]
 theorem inductionDelta_apply_not_mem (ρ : Representation k H V) (v : V) (g : G)
-    (hg : g ∉ H) : (inductionDelta ρ v).1 g = 0 := by simp [inductionDelta, hg]
+    (hg : g ∉ H) : (inductionDelta ρ v).val g = 0 := by simp [inductionDelta, hg]
 
 theorem inductionDelta_translate (ρ : Representation k H V) (h : H) (v : V) :
     inductionDelta ρ (ρ h v) = induced H ρ h (inductionDelta ρ v) := by
   classical
   apply Subtype.ext
   funext g
-  change (inductionDelta ρ (ρ h v)).1 g = (inductionDelta ρ v).1 (g * h)
+  change (inductionDelta ρ (ρ h v)).val g = (inductionDelta ρ v).val (g * h)
   by_cases hg : g ∈ H
-  · rw [show (inductionDelta ρ (ρ h v)).1 g = ρ ⟨g, hg⟩ (ρ h v) from
+  · rw [show (inductionDelta ρ (ρ h v)).val g = ρ ⟨g, hg⟩ (ρ h v) from
       inductionDelta_apply_mem ρ (ρ h v) ⟨g, hg⟩]
-    rw [show (inductionDelta ρ v).1 (g * h) = ρ (⟨g, hg⟩ * h) v from
+    rw [show (inductionDelta ρ v).val (g * h) = ρ (⟨g, hg⟩ * h) v from
       inductionDelta_apply_mem ρ v (⟨g, hg⟩ * h)]
     simp
   · have hgh : g * (h : G) ∉ H := fun hh => hg ((H.mul_mem_cancel_right h.property).mp hh)
@@ -116,13 +116,13 @@ noncomputable def kernelOfIntertwiner (ρ : Representation k H V) (τ : Represen
     A.toLinearMap ∘ₗ inductionDelta ρ, ?_⟩
   intro a b g
   ext v
-  change (A (inductionDelta ρ v)).1 (a * g * b) =
-    τ a ((A (inductionDelta ρ (ρ b v))).1 g)
+  change (A (inductionDelta ρ v)).val (a * g * b) =
+    τ a ((A (inductionDelta ρ (ρ b v))).val g)
   rw [inductionDelta_translate, A.isIntertwining]
-  change (A (inductionDelta ρ v)).1 (a * g * b) =
-    τ a ((A (inductionDelta ρ v)).1 (g * b))
+  change (A (inductionDelta ρ v)).val (a * g * b) =
+    τ a ((A (inductionDelta ρ v)).val (g * b))
   rw [mul_assoc]
-  exact (A (inductionDelta ρ v)).2 a (g * b)
+  exact (A (inductionDelta ρ v)).property a (g * b)
 
 section Finite
 
@@ -135,20 +135,20 @@ noncomputable def kernelConvolution (ρ : Representation k H V) (τ : Representa
   refine
     { toLinearMap :=
         { toFun := fun f => ⟨fun g => (Fintype.card H : k)⁻¹ •
-            ∑ x : G, T.1 x (f.1 (x⁻¹ * g)), ?_⟩
+            ∑ x : G, T.val x (f.val (x⁻¹ * g)), ?_⟩
           map_add' := ?_
           map_smul' := ?_ }
       isIntertwining' := ?_ }
   · intro a g
-    change (Fintype.card H : k)⁻¹ • ∑ x, T.1 x (f.1 (x⁻¹ * ((a : G) * g))) =
-      τ a ((Fintype.card H : k)⁻¹ • ∑ x, T.1 x (f.1 (x⁻¹ * g)))
+    change (Fintype.card H : k)⁻¹ • ∑ x, T.val x (f.val (x⁻¹ * ((a : G) * g))) =
+      τ a ((Fintype.card H : k)⁻¹ • ∑ x, T.val x (f.val (x⁻¹ * g)))
     rw [map_smul, map_sum]
     congr 1
     rw [← Equiv.sum_comp (Equiv.mulLeft (a : G))
-      (fun x => T.1 x (f.1 (x⁻¹ * ((a : G) * g))))]
+      (fun x => T.val x (f.val (x⁻¹ * ((a : G) * g))))]
     apply Finset.sum_congr rfl
     intro x _
-    change T.1 ((a : G) * x) (f.1 (((a : G) * x)⁻¹ * ((a : G) * g))) = _
+    change T.val ((a : G) * x) (f.val (((a : G) * x)⁻¹ * ((a : G) * g))) = _
     rw [MackeyKernel.left_covariance T]
     simp [mul_assoc]
   · intro f f'
@@ -161,41 +161,41 @@ noncomputable def kernelConvolution (ρ : Representation k H V) (τ : Representa
     simp [map_smul, Finset.smul_sum, smul_comm r]
   · intro g
     ext f x
-    change (Fintype.card H : k)⁻¹ • ∑ y, T.1 y (f.1 (y⁻¹ * x * g)) =
-      (Fintype.card H : k)⁻¹ • ∑ y, T.1 y (f.1 (y⁻¹ * (x * g)))
+    change (Fintype.card H : k)⁻¹ • ∑ y, T.val y (f.val (y⁻¹ * x * g)) =
+      (Fintype.card H : k)⁻¹ • ∑ y, T.val y (f.val (y⁻¹ * (x * g)))
     simp [mul_assoc]
 
 omit [CharZero k] in
 @[simp]
 theorem kernelConvolution_apply (ρ : Representation k H V) (τ : Representation k K W)
     (T : MackeyKernel ρ τ) (f : InducedSpace H ρ) (g : G) :
-    (kernelConvolution ρ τ T f).1 g =
-      (Fintype.card H : k)⁻¹ • ∑ x : G, T.1 x (f.1 (x⁻¹ * g)) := rfl
+    (kernelConvolution ρ τ T f).val g =
+      (Fintype.card H : k)⁻¹ • ∑ x : G, T.val x (f.val (x⁻¹ * g)) := rfl
 
 omit [CharZero k] in
 /-- Translates of delta functions span the induction space. -/
 theorem induction_reconstruction (ρ : Representation k H V) (f : InducedSpace H ρ) :
-    ∑ x : G, induced H ρ x⁻¹ (inductionDelta ρ (f.1 x)) =
+    ∑ x : G, induced H ρ x⁻¹ (inductionDelta ρ (f.val x)) =
       (Fintype.card H : k) • f := by
   classical
   apply Subtype.ext
   funext g
   simp only [Submodule.coe_sum, Finset.sum_apply, Submodule.coe_smul, Pi.smul_apply]
-  change (∑ x : G, (inductionDelta ρ (f.1 x)).1 (g * x⁻¹)) =
-    (Fintype.card H : k) • f.1 g
+  change (∑ x : G, (inductionDelta ρ (f.val x)).val (g * x⁻¹)) =
+    (Fintype.card H : k) • f.val g
   rw [← Equiv.sum_comp ((Equiv.inv G).trans (Equiv.mulRight g))
-    (fun x => (inductionDelta ρ (f.1 x)).1 (g * x⁻¹))]
+    (fun x => (inductionDelta ρ (f.val x)).val (g * x⁻¹))]
   have hterm (x : G) :
-      (inductionDelta ρ (f.1 (x⁻¹ * g))).1 (g * (x⁻¹ * g)⁻¹) =
-        if x ∈ H then f.1 g else 0 := by
+      (inductionDelta ρ (f.val (x⁻¹ * g))).val (g * (x⁻¹ * g)⁻¹) =
+        if x ∈ H then f.val g else 0 := by
     have he : g * (x⁻¹ * g)⁻¹ = x := by group
     rw [he]
     by_cases hx : x ∈ H
-    · rw [ite_eq_left hx, show (inductionDelta ρ (f.1 (x⁻¹ * g))).1 x =
-          ρ ⟨x, hx⟩ (f.1 (x⁻¹ * g)) from inductionDelta_apply_mem ρ _ ⟨x, hx⟩]
-      simpa using (f.2 ⟨x, hx⟩ (x⁻¹ * g)).symm
+    · rw [ite_eq_left hx, show (inductionDelta ρ (f.val (x⁻¹ * g))).val x =
+          ρ ⟨x, hx⟩ (f.val (x⁻¹ * g)) from inductionDelta_apply_mem ρ _ ⟨x, hx⟩]
+      simpa using (f.property ⟨x, hx⟩ (x⁻¹ * g)).symm
     · simp [hx, inductionDelta_apply_not_mem]
-  change (∑ x : G, (inductionDelta ρ (f.1 (x⁻¹ * g))).1 (g * (x⁻¹ * g)⁻¹)) = _
+  change (∑ x : G, (inductionDelta ρ (f.val (x⁻¹ * g))).val (g * (x⁻¹ * g)⁻¹)) = _
   simp_rw [hterm]
   simp [Finset.sum_ite, ← Fintype.card_subtype, Nat.cast_smul_eq_nsmul]
 
@@ -207,24 +207,24 @@ theorem kernelOfIntertwiner_convolution (ρ : Representation k H V) (τ : Repres
   funext g
   apply LinearMap.ext
   intro v
-  change (kernelConvolution ρ τ T (inductionDelta ρ v)).1 g = T.1 g v
+  change (kernelConvolution ρ τ T (inductionDelta ρ v)).val g = T.val g v
   rw [kernelConvolution_apply]
   rw [← Equiv.sum_comp ((Equiv.inv G).trans (Equiv.mulLeft g))
-    (fun x => T.1 x ((inductionDelta ρ v).1 (x⁻¹ * g)))]
+    (fun x => T.val x ((inductionDelta ρ v).val (x⁻¹ * g)))]
   have hterm (x : G) :
-      T.1 (g * x⁻¹) ((inductionDelta ρ v).1 ((g * x⁻¹)⁻¹ * g)) =
-        if x ∈ H then T.1 g v else 0 := by
+      T.val (g * x⁻¹) ((inductionDelta ρ v).val ((g * x⁻¹)⁻¹ * g)) =
+        if x ∈ H then T.val g v else 0 := by
     have he : (g * x⁻¹)⁻¹ * g = x := by group
     rw [he]
     by_cases hx : x ∈ H
-    · rw [ite_eq_left hx, show (inductionDelta ρ v).1 x = ρ ⟨x, hx⟩ v from
+    · rw [ite_eq_left hx, show (inductionDelta ρ v).val x = ρ ⟨x, hx⟩ v from
           inductionDelta_apply_mem ρ v ⟨x, hx⟩]
-      rw [show T.1 (g * x⁻¹) = T.1 g ∘ₗ ρ (⟨x, hx⟩ : H)⁻¹ from
+      rw [show T.val (g * x⁻¹) = T.val g ∘ₗ ρ (⟨x, hx⟩ : H)⁻¹ from
         MackeyKernel.right_covariance T (⟨x, hx⟩ : H)⁻¹ g]
       simp
     · simp [hx, inductionDelta_apply_not_mem]
   change (Fintype.card H : k)⁻¹ •
-    (∑ x : G, T.1 (g * x⁻¹) ((inductionDelta ρ v).1 ((g * x⁻¹)⁻¹ * g))) = _
+    (∑ x : G, T.val (g * x⁻¹) ((inductionDelta ρ v).val ((g * x⁻¹)⁻¹ * g))) = _
   simp_rw [hterm]
   have hcard : (Fintype.card H : k) ≠ 0 := Nat.cast_ne_zero.mpr Fintype.card_ne_zero
   simp only [Finset.sum_ite, Finset.sum_const, ← Fintype.card_subtype]
@@ -242,12 +242,12 @@ theorem kernelOfIntertwiner_injective [Finite G] [Finite H]
   have hdelta (v : V) : A (inductionDelta ρ v) = B (inductionDelta ρ v) := by
     apply Subtype.ext
     funext g
-    exact congrArg (fun T : MackeyKernel ρ τ => T.1 g v) h
+    exact congrArg (fun T : MackeyKernel ρ τ => T.val g v) h
   apply Representation.IntertwiningMap.ext
   apply LinearMap.ext
   intro f
-  have hgen : A (∑ x : G, induced H ρ x⁻¹ (inductionDelta ρ (f.1 x))) =
-      B (∑ x : G, induced H ρ x⁻¹ (inductionDelta ρ (f.1 x))) := by
+  have hgen : A (∑ x : G, induced H ρ x⁻¹ (inductionDelta ρ (f.val x))) =
+      B (∑ x : G, induced H ρ x⁻¹ (inductionDelta ρ (f.val x))) := by
     simp only [map_sum]
     apply Finset.sum_congr rfl
     intro x _

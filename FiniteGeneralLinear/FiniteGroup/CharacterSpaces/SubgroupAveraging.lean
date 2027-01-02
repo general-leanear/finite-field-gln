@@ -27,8 +27,8 @@ theorem sum_subgroup_normalizer (ρ : Representation k G V) (H : Subgroup G) [Fi
     ∑ h : H, ρ h.val (ρ g v) = ∑ h : H, ρ g (ρ (e h).val v) := by
       apply Finset.sum_congr rfl
       intro h _
-      rw [← Module.End.mul_apply, ← ρ.map_mul, he,
-        ρ.map_mul, Module.End.mul_apply]
+      rw [← mul_apply_eq_comp, ← ρ.map_mul, he,
+        ρ.map_mul, mul_apply_eq_comp]
     _ = ρ g (∑ h : H, ρ (e h).val v) := (map_sum _ _ _).symm
     _ = ρ g (∑ h : H, ρ h.val v) :=
       congrArg (ρ g) (Equiv.sum_comp e.toEquiv (fun h : H => ρ h.val v))

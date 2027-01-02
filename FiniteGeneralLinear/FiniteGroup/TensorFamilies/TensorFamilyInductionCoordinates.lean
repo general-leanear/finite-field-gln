@@ -43,7 +43,7 @@ def familyProductCoindCosetEquiv :
     change (externalTensorFamily ρ)
       (fun i => rightCosetFactor (H i) ((h i).val * x i))
       (F (fun i => rightCoset (H i) ((h i).val * x i))) = _
-    rw [hf, hq, map_mul, Module.End.mul_apply]⟩
+    rw [hf, hq, map_mul, mul_apply_eq_comp]⟩
   left_inv f := by
     apply Subtype.ext
     funext x
@@ -68,7 +68,7 @@ def familyProductCoindCosetEquiv :
     change (externalTensorFamily ρ) (fun i => rightCosetFactor (H i) (q i).out)
       (F (fun i => rightCoset (H i) (q i).out)) = F q
     rw [hf, hq, map_one]
-    simp only [Module.End.one_apply]
+    simp only [one_apply_eq_self]
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
 

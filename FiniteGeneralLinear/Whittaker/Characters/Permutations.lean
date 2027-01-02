@@ -33,7 +33,7 @@ theorem consecutiveAscents_interval (w : Equiv.Perm (Fin n)) (hw : ConsecutiveAs
     (i j : Fin n) (hij : i ≤ j) (hwij : w i ≤ w j) :
     ∀ k : Fin n, i ≤ k → k ≤ j → (w k).val + i.val = (w i).val + k.val := by
   induction hj : j.val using Nat.strong_induction_on generalizing j with
-  | h t ih =>
+  | ind t ih =>
     intro k hik hkj
     by_cases he : i = j
     · have : k = i := le_antisymm (he ▸ hkj) hik
@@ -91,7 +91,7 @@ theorem consecutiveAscents_suffix_weight {D : Type*} {n : ℕ}
     (hd : ∀ i j : Fin (n + 1), i.val + 1 = j.val → w i < w j → d i = d j)
     (i : Fin (n + 1)) (hi : w.symm 0 ≤ i) : d i = d (w.symm 0) := by
   induction hival : i.val using Nat.strong_induction_on generalizing i with
-  | h t ih =>
+  | ind t ih =>
     by_cases he : i = w.symm 0
     · rw [he]
     let j : Fin (n + 1) := ⟨i.val - 1, by omega⟩
@@ -118,7 +118,7 @@ theorem consecutiveAscents_reflection {D : Type*} (w : Equiv.Perm (Fin n))
     (hw : ConsecutiveAscents w) (d : Fin n → D)
     (hd : ∀ i j : Fin n, i.val + 1 = j.val → w i < w j → d i = d j) :
     ∀ i : Fin n, w (w i).rev = i.rev ∧ d (w i).rev = d i := by
-  induction n using Nat.strong_induction_on with | h n ih =>
+  induction n using Nat.strong_induction_on with | ind n ih =>
   cases n with
   | zero => exact fun i => Fin.elim0 i
   | succ n =>

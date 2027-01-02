@@ -33,7 +33,7 @@ theorem characterFunctional_ne_zero_on_eigenline
   let v' : characterSpace (ρ.comp H.subtype) χ := ⟨v, hv⟩
   have hv' : v' ≠ 0 := fun hz => hn (congrArg Subtype.val hz)
   obtain ⟨w, hw⟩ := exists_normalized_characterVector ρ H χ ℓ hℓ
-  obtain ⟨a, ha⟩ := (finrank_eq_one_iff_of_nonzero' v' hv').mp hd w
+  obtain ⟨a, ha⟩ := (finrank_eq_one_iff_of_ne_zero' v' hv').mp hd w
   intro hz
   have he := congrArg (fun u : characterSpace (ρ.comp H.subtype) χ => ℓ u.val) ha
   change ℓ (a • v) = ℓ w.val at he

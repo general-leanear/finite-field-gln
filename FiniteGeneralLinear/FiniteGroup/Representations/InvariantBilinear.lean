@@ -43,16 +43,16 @@ def invariantBilinearDualEquiv (ρ : Representation k G V) (σ : Representation 
       intro w
       change T.val (ρ g v) w = T.val v (σ g⁻¹ w)
       have he := T.property g v (σ g⁻¹ w)
-      simpa only [← Module.End.mul_apply, ← σ.map_mul, mul_inv_cancel,
-        σ.map_one, Module.End.one_apply] using he }
+      simpa only [← mul_apply_eq_comp, ← σ.map_mul, mul_inv_cancel,
+        σ.map_one, one_apply_eq_self] using he }
   invFun A := ⟨A.toLinearMap, by
     intro g v w
     change A (ρ g v) (σ g w) = A v w
     have he := congrArg (fun T : V →ₗ[k] Module.Dual k W => T v (σ g w))
       (A.isIntertwining' g)
     change A (ρ g v) (σ g w) = A v (σ g⁻¹ (σ g w)) at he
-    simpa only [← Module.End.mul_apply, ← σ.map_mul, inv_mul_cancel,
-      σ.map_one, Module.End.one_apply] using he⟩
+    simpa only [← mul_apply_eq_comp, ← σ.map_mul, inv_mul_cancel,
+      σ.map_one, one_apply_eq_self] using he⟩
   left_inv _ := rfl
   right_inv _ := rfl
   map_add' _ _ := rfl

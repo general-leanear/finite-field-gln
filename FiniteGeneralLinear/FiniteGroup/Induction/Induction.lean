@@ -39,7 +39,7 @@ theorem mem_inducedSpace (H : Subgroup G) (τ : Representation k H V) (f : G →
 @[simp]
 theorem induced_apply (H : Subgroup G) (τ : Representation k H V)
     (g x : G) (f : InducedSpace H τ) :
-    ((induced H τ g f : InducedSpace H τ) : G → V) x = f.1 (x * g) := rfl
+    ((induced H τ g f : InducedSpace H τ) : G → V) x = f.val (x * g) := rfl
 
 /-- Bundled induction, for use with categorical representation morphisms. -/
 noncomputable abbrev Ind (H : Subgroup G) (τ : Rep k H) : Rep k G := Rep.coind H.subtype τ

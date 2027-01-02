@@ -57,7 +57,7 @@ def inducedSpaceCosetEquiv (σ : Representation k H V) :
   invFun v := ⟨fun g => σ (rightCosetFactor H g) (v (rightCoset H g)), by
     intro h g
     change σ (rightCosetFactor H (h.val * g)) (v (rightCoset H (h.val * g))) = _
-    rw [rightCoset_mul, rightCosetFactor_mul, σ.map_mul, Module.End.mul_apply]⟩
+    rw [rightCoset_mul, rightCosetFactor_mul, σ.map_mul, mul_apply_eq_comp]⟩
   left_inv f := by
     apply Subtype.ext
     funext g

@@ -121,7 +121,7 @@ class RepositoryChecks(unittest.TestCase):
     def test_orphan_source_and_stale_documentation_are_rejected(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            (root / 'lean-toolchain').write_text('leanprover/lean4:v4.36.0-rc1\n')
+            (root / 'lean-toolchain').write_text('leanprover/lean4:v4.37.1\n')
             (root / 'lakefile.toml').write_text('''name = "CarmonThesis"
 [[lean_lib]]
 name = "CarmonThesis"
@@ -171,7 +171,7 @@ class ModuleHeaderChecks(unittest.TestCase):
     def test_only_header_linter_can_be_disabled(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            (root / 'lean-toolchain').write_text('leanprover/lean4:v4.36.0-rc1\n')
+            (root / 'lean-toolchain').write_text('leanprover/lean4:v4.37.1\n')
             config = root / 'lakefile.toml'
             base = 'name = "CarmonThesis"\n[leanOptions]\nweak.linter.style.header = false\n[[lean_lib]]\nname = "CarmonThesis"\nroots = []\nglobs = ["CarmonThesis"]\n'
             config.write_text(base)

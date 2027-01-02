@@ -58,11 +58,11 @@ theorem sum_tensor_inv_eq_smul_comm (ρ : Representation K G V)
   intro φ
   have he := congrArg (fun A : Module.End K V => A v)
     (conjugationSum_eq_scalar ρ (φ.smulRight w))
-  simp only [conjugationSum_toLinearMap, LinearMap.sum_apply, Module.End.mul_apply,
+  simp only [conjugationSum_toLinearMap, LinearMap.sum_apply, mul_apply_eq_comp,
     LinearMap.smulRight_apply, map_smul, LinearMap.trace_smulRight,
-    LinearMap.smul_apply, Module.End.one_apply] at he
+    LinearMap.smul_apply, one_apply_eq_self] at he
   simpa only [LinearMap.sum_apply, TensorProduct.map_tmul, map_sum,
     LinearMap.sum_apply, tensorToDualHom_tmul, LinearMap.smul_apply,
-    LinearEquiv.coe_coe, TensorProduct.comm_tmul, map_smul, smul_smul] using he
+    LinearEquiv.coe_toLinearMap, TensorProduct.comm_tmul, map_smul, smul_smul] using he
 
 end FiniteGeneralLinear

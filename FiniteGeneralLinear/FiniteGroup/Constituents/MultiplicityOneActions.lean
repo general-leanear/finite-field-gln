@@ -28,7 +28,7 @@ theorem exists_scalar_comp_of_finrank_eq_one
     (ι : ρ.IntertwiningMap σ) (hι : ι ≠ 0) (A : σ.IntertwiningMap σ) :
     ∃ a : K, A.comp ι = a • ι := by
   let := Module.addCommMonoidToAddCommGroup K (M := W)
-  obtain ⟨a, ha⟩ := (finrank_eq_one_iff_of_nonzero' ι hι).mp hm (A.comp ι)
+  obtain ⟨a, ha⟩ := (finrank_eq_one_iff_of_ne_zero' ι hι).mp hm (A.comp ι)
   exact ⟨a, ha.symm⟩
 
 /-- The endomorphism eigencharacter on a fixed nonzero multiplicity-one embedding. -/

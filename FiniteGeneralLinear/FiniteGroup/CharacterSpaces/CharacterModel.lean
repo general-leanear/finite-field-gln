@@ -38,7 +38,7 @@ theorem characterModelMap_eigenvector (e : characterSpace (ρ.comp φ) χ ≃ₗ
     (v : characterSpace (ρ.comp φ) χ) :
     (characterModelMap φ ρ χ e v.val).val 1 = e v := by
   change e (projectCharacterSpace (ρ.comp φ) χ (ρ 1 v.val)) = e v
-  rw [ρ.map_one, Module.End.one_apply, projectCharacterSpace_of_mem]
+  rw [ρ.map_one, one_apply_eq_self, projectCharacterSpace_of_mem]
 
 /-- Detection of every subrepresentation makes the character model faithful. -/
 theorem characterModelMap_injective (e : characterSpace (ρ.comp φ) χ ≃ₗ[k] k)

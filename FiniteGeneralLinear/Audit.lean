@@ -2,7 +2,7 @@ module
 
 import FiniteGeneralLinear
 import FiniteGeneralLinear.Examples
-public meta import Batteries.Tactic.Lint
+public meta import Batteries.Linter
 public meta import Lean.Elab.Command
 public meta import Lean.Util.CollectAxioms
 
@@ -24,7 +24,7 @@ open Lean Elab Command
 
 /-- Check the axioms of all declarations defined in imported FiniteGeneralLinear modules. -/
 elab "#audit_finite_general_linear_axioms" : command => do
-  let names ← liftCoreM <| Batteries.Tactic.Lint.getDeclsInPackage `FiniteGeneralLinear
+  let names ← liftCoreM <| Batteries.Linter.getDeclsInPackage `FiniteGeneralLinear
   if names.isEmpty then
     throwError "No FiniteGeneralLinear declarations were found for the axiom audit."
   for name in names do

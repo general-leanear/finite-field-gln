@@ -64,7 +64,7 @@ theorem eq_smul_tensorFamilyCharacterVector
     have hz' : u.val = 0 := congrArg Subtype.val hz
     rw [hz', map_zero] at hu
     exact zero_ne_one hu
-  obtain ⟨t, ht⟩ := (finrank_eq_one_iff_of_nonzero' u hnu).mp hdim w
+  obtain ⟨t, ht⟩ := (finrank_eq_one_iff_of_ne_zero' u hnu).mp hdim w
   have he : t = tensorFamilyFunctional φ w.val := by
     have he := congrArg (fun z => tensorFamilyFunctional φ z.val) ht
     change tensorFamilyFunctional φ (t • u.val) = tensorFamilyFunctional φ w.val at he

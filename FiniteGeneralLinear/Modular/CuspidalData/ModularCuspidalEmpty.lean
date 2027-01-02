@@ -55,7 +55,7 @@ theorem empty_embeds {V : Type*} [AddCommGroup V] [Module k V]
     have hd := inductionDelta_apply_mem τ (PiTensorProduct.tprod k (fun i : Fin 0 => Fin.elim0 i)) 1
     change (inductionDelta τ (PiTensorProduct.tprod k (fun i : Fin 0 => Fin.elim0 i))).val 1 =
       _ at hd
-    rw [hd, map_one, Module.End.one_apply]
+    rw [hd, map_one, one_apply_eq_self]
     exact PiTensorProduct.isEmptyEquiv_apply_tprod (Fin 0) _
   let : Nontrivial V := irreducible_nontrivial ρ
   obtain ⟨v, hv⟩ := exists_ne (0 : V)

@@ -69,7 +69,7 @@ theorem irreducible_range_of_scalar_left_ideal (ρ : Representation K G V)
       exact hv (congrArg (fun A : P.range.toRepresentation.IntertwiningMap
         P.range.toRepresentation => A v) hz)
   apply irreducible_of_finrank_end_eq_one
-  apply (finrank_eq_one_iff_of_nonzero' 1 hone).mpr
+  apply (finrank_eq_one_iff_of_ne_zero' 1 hone).mpr
   intro f
   let A := (subrepresentationInclusion P.range).comp (f.comp (intertwinerRangeMap P))
   obtain ⟨a, ha⟩ := hscalar A
@@ -90,7 +90,7 @@ theorem finrank_range_hom_of_scalar_left_ideal (ρ : Representation K G V)
     Module.finrank K (P.range.toRepresentation.IntertwiningMap ρ) = 1 := by
   let := irreducible_range_of_scalar_left_ideal ρ P hP hP₀ hscalar
   have hi : subrepresentationInclusion P.range ≠ 0 := subrepresentationInclusion_ne_zero ρ _
-  apply (finrank_eq_one_iff_of_nonzero' (subrepresentationInclusion P.range) hi).mpr
+  apply (finrank_eq_one_iff_of_ne_zero' (subrepresentationInclusion P.range) hi).mpr
   intro f
   let A := f.comp (intertwinerRangeMap P)
   obtain ⟨a, ha⟩ := hscalar A

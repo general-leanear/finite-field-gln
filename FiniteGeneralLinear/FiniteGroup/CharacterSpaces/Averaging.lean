@@ -33,7 +33,7 @@ theorem sumAction_mem_invariants (ρ : Representation k G V) (v : V) :
     sumAction ρ v ∈ Representation.invariants ρ := by
   intro g
   change ρ g (sumAction ρ v) = sumAction ρ v
-  simp only [sumAction_apply, map_sum, ← Module.End.mul_apply, ← map_mul]
+  simp only [sumAction_apply, map_sum, ← mul_apply_eq_comp, ← map_mul]
   exact Function.Bijective.sum_comp (Group.mulLeft_bijective g) (fun x => ρ x v)
 
 theorem sumAction_of_invariant (ρ : Representation k G V) {v : V}

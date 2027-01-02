@@ -50,7 +50,7 @@ theorem kernelOfIntertwiner_mul
         (kernelOfIntertwiner ρ ρ A).val x ((B (inductionDelta ρ v)).val (x⁻¹ * g)) :=
       kernelConvolution_apply ρ ρ _ _ _
     _ = _ := by
-      simp only [LinearMap.smul_apply, LinearMap.sum_apply, Module.End.mul_apply]
+      simp only [LinearMap.smul_apply, LinearMap.sum_apply, mul_apply_eq_comp]
       rfl
 
 end FiniteGeneralLinear

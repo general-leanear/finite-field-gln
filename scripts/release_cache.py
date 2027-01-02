@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Prepare and publish the checked Linux Lake caches for the initial release."""
+"""Prepare and publish the checked Linux Lake caches for the tagged release."""
 
 from __future__ import annotations
 
@@ -47,41 +47,76 @@ def checked_release_tag() -> str:
     commit = run('git', 'rev-parse', 'HEAD', capture=True)
     if run('git', 'status', '--porcelain', '--untracked-files=normal', capture=True):
         raise ValueError('Release caches require a clean source tree')
+    if (ROOT / 'lean-toolchain').read_text().strip() != 'leanprover/lean4:v4.37.1':
+        raise ValueError('The release tag requires the Lean 4.37.1 toolchain')
     expected = os.environ.get('GITHUB_SHA', commit)
     if commit != expected:
         raise ValueError('The checked-out commit differs from the workflow commit')
     tagged = subprocess.run(
-        ['git', 'rev-parse', '--verify', 'refs/tags/vinit^{commit}'], cwd=ROOT,
+        ['git', 'rev-parse', '--verify', 'refs/tags/vinit-lean-4.37.1^{commit}'], cwd=ROOT,
         text=True, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
     if tagged.returncode or tagged.stdout.strip() != commit:
-        raise ValueError('The vinit tag must identify the checked-out commit')
-    return 'vinit'
+        raise ValueError('The vinit-lean-4.37.1 tag must identify the checked-out commit')
+    return 'vinit-lean-4.37.1'
 
 
 def workflow_mode() -> tuple[bool, bool]:
-    """Run one full release build when main and vinit are pushed together."""
+    """Build a planned release once on its tag; check ordinary branch updates."""
     ref = os.environ.get('GITHUB_REF')
-    if ref == 'refs/tags/vinit':
+    if ref == 'refs/tags/vinit-lean-4.37.1':
         checked_release_tag()
         return True, True
     if os.environ.get('GITHUB_EVENT_NAME') == 'push' and ref == 'refs/heads/main':
         tagged = subprocess.run(
-            ['git', 'rev-parse', '--verify', 'refs/tags/vinit^{commit}'], cwd=ROOT,
+            ['git', 'rev-parse', '--verify', 'refs/tags/vinit-lean-4.37.1^{commit}'], cwd=ROOT,
             text=True, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
         if not tagged.returncode and tagged.stdout.strip() == run(
                 'git', 'rev-parse', 'HEAD', capture=True):
             return False, False
+        message = run('git', 'log', '-1', '--format=%B', capture=True)
+        if 'Release-Tag: vinit-lean-4.37.1' in message.splitlines():
+            return False, False
+        # Register the workflow on main before pushing the release tag separately.
+        # Only the two-commit initial publication skips the untagged main build.
+        if (run('git', 'log', '-1', '--format=%s', capture=True) == 'init'
+                and run('git', 'rev-list', '--count', 'HEAD', capture=True) == '2'):
+            return False, False
     return True, False
+
+
+def library_modules() -> list[str]:
+    """List every module selected by this project's explicit library globs."""
+    config = tomllib.loads((ROOT / 'lakefile.toml').read_text())
+    modules = set()
+    for library in config['lean_lib']:
+        for pattern in library.get('globs', [library['name'], library['name'] + '.+']):
+            if pattern.endswith('.+'):
+                directory = ROOT.joinpath(*pattern[:-2].split('.'))
+                if not directory.is_dir():
+                    raise ValueError(f'Missing library directory: {pattern}')
+                modules.update('.'.join(path.relative_to(ROOT).with_suffix('').parts)
+                               for path in directory.rglob('*.lean'))
+            elif '*' in pattern or '+' in pattern:
+                raise ValueError(f'Unsupported release library glob: {pattern}')
+            else:
+                path = ROOT.joinpath(*pattern.split('.')).with_suffix('.lean')
+                if not path.is_file():
+                    raise ValueError(f'Missing library module: {pattern}')
+                modules.add(pattern)
+    if not modules:
+        raise ValueError('The release must contain library modules')
+    return sorted(modules)
 
 
 def prepare() -> None:
     tag = checked_release_tag()
     compiler = run('lake', 'env', 'lean', '--version', capture=True)
     if platform.system() != 'Linux' or TARGET not in compiler:
-        raise ValueError('Initial public caches target Linux x86-64')
+        raise ValueError('Tagged public caches target Linux x86-64')
     output = ROOT / '.lake' / 'release-cache'
     output.mkdir(parents=True, exist_ok=True)
     builds = package_builds()
+    modules = library_modules()
     archives = []
     for name, path in builds:
         build = path / '.lake' / 'build'
@@ -109,10 +144,14 @@ def prepare() -> None:
                 else:
                     build.mkdir(parents=True)
                     run('tar', '-xzf', str(archive), '-C', str(build))
-            run('lake', '--no-build', 'build')
+            for module in modules:
+                artifact = ROOT / '.lake/build/lib/lean' / Path(*module.split('.')).with_suffix('.olean')
+                if not artifact.is_file():
+                    raise ValueError(f'Restored archive is missing module: {module}')
+            run('lake', '--no-build', 'build', *modules)
             with tempfile.TemporaryDirectory(prefix='release-import-') as imports:
                 driver = Path(imports) / 'Main.lean'
-                driver.write_text(f'import {builds[0][0]}\n')
+                driver.write_text(''.join(f'import {module}\n' for module in modules))
                 run('lake', 'env', 'lean', str(driver))
         finally:
             for build, backup in reversed(backups):
@@ -133,7 +172,8 @@ def prepare() -> None:
         'manifest_sha256': digest(manifest),
         'dependencies': json.loads(manifest.read_text())['packages'],
         'archives': {archive.name: digest(archive) for archive in archives},
-        'restore_check': 'lake --no-build build; lake env lean (full library import)',
+        'modules': modules,
+        'restore_check': 'lake --no-build build (all library modules); lake env lean (all library imports)',
     }
     metadata_file = output / 'build-metadata.json'
     metadata_file.write_text(json.dumps(metadata, indent=2) + '\n')
@@ -150,8 +190,8 @@ def release_commit(refs: str, tag: str) -> str | None:
 
 def publish() -> None:
     tag = checked_release_tag()
-    if os.environ.get('GITHUB_REF') != 'refs/tags/vinit':
-        raise ValueError('Initial caches may only be published from the vinit tag')
+    if os.environ.get('GITHUB_REF') != 'refs/tags/vinit-lean-4.37.1':
+        raise ValueError('Tagged caches may only be published from the vinit-lean-4.37.1 tag')
     commit = run('git', 'rev-parse', 'HEAD', capture=True)
     output = ROOT / '.lake' / 'release-cache'
     metadata_file = output / 'build-metadata.json'
@@ -176,7 +216,7 @@ def publish() -> None:
     if exists.returncode != 0:
         notes = output / 'release-notes.md'
         notes.write_text(
-            f'Initial {metadata["package"]} release at `{commit}`.\n\n'
+            f'Tagged {metadata["package"]} release at `{commit}`.\n\n'
             f'Lake build caches target `{TARGET}` with `{metadata["toolchain"]}`. '
             'The source checks, full build, declaration audit and documentation '
             'examples passed before packaging. Archive restoration passed with '
@@ -202,7 +242,7 @@ def main() -> None:
             destination.write(output)
         print(output, end='')
     elif args.action == 'check':
-        print('Checked initial release:', checked_release_tag())
+        print('Checked tagged release:', checked_release_tag())
     elif args.action == 'prepare':
         prepare()
     else:

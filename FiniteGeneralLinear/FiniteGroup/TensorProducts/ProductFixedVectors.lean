@@ -27,7 +27,7 @@ def secondFactorFixed (ρ : Representation k (G × H) V) :
     intro h
     change ρ (1, h) (ρ (g, 1) v) = ρ (g, 1) v
     have he : ρ (1, h) (ρ (g, 1) v) = ρ (g, 1) (ρ (1, h) v) := by
-      simp [← Module.End.mul_apply, ← map_mul]
+      simp [← mul_apply_eq_comp, ← map_mul]
     exact he.trans (congrArg (ρ (g, 1)) (hv h))
 
 /-- The fixed space embeds equivariantly after inflation from the first factor. -/
@@ -42,7 +42,7 @@ def secondFactorFixedInclusion (ρ : Representation k (G × H) V) :
     change ρ (1, gh.2) v.val = v.val at hv
     calc
       ρ (gh.1, 1) v.val = ρ (gh.1, 1) (ρ (1, gh.2) v.val) := by rw [hv]
-      _ = ρ gh v.val := by simp [← Module.End.mul_apply, ← map_mul]
+      _ = ρ gh v.val := by simp [← mul_apply_eq_comp, ← map_mul]
 
 variable [Finite G] [Finite H] [CharZero k]
 

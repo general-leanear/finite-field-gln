@@ -84,7 +84,7 @@ theorem intertwiner_apply_of_kernel_product (ρ : Representation k P V)
     (σ : Representation k P W) (A : ρ.IntertwiningMap σ)
     (a b : P) (ha : ρ a = 1) (hb : σ b = 1) (v : V) :
     A (ρ (a * b) v) = A v := by
-  rw [map_mul, Module.End.mul_apply, ha]
+  rw [map_mul, mul_apply_eq_comp, ha]
   change A (ρ b v) = A v
   rw [A.isIntertwining, hb]
   rfl

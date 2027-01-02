@@ -41,14 +41,14 @@ theorem characterFunctional_normalizer
       ext w
       change ℓ (ρ g (ρ u.val w)) = (χ u : k) * ℓ (ρ g w)
       have hm : g * u.val = (e u).val * g := by rw [he]; group
-      rw [← Module.End.mul_apply, ← map_mul, hm, map_mul, Module.End.mul_apply]
+      rw [← mul_apply_eq_comp, ← map_mul, hm, map_mul, mul_apply_eq_comp]
       have hu := Representation.IntertwiningMap.isIntertwining _ _ ℓ (e u) (ρ g w)
       change ℓ (ρ (e u).val (ρ g w)) = (χ (e u) : k) * ℓ (ρ g w) at hu
       simpa only [hχ] using hu }
   have hdim : Module.finrank k
       (Representation.IntertwiningMap (ρ.comp H.subtype) (characterRepresentation χ)) = 1 :=
     (finrank_characterFunctionals _ _).trans hd
-  obtain ⟨a, ha⟩ := (finrank_eq_one_iff_of_nonzero' ℓ hℓ).mp hdim m
+  obtain ⟨a, ha⟩ := (finrank_eq_one_iff_of_ne_zero' ℓ hℓ).mp hdim m
   obtain ⟨w, hw⟩ := exists_normalized_characterVector ρ H χ ℓ hℓ
   have hg : besselCoefficient ρ H χ g = a := by
     rw [besselCoefficient_eq_functional ρ H χ ℓ w hw hd g]
@@ -78,14 +78,14 @@ theorem characterVector_normalizer
       rw [hu]
       group
     change ρ u.val (ρ g v.val) = (χ u : k) • ρ g v.val
-    rw [← Module.End.mul_apply, ← map_mul, hm, map_mul, Module.End.mul_apply]
+    rw [← mul_apply_eq_comp, ← map_mul, hm, map_mul, mul_apply_eq_comp]
     have hu := (mem_characterSpace _ _ _).mp v.property (e.symm u)
     change ρ (e.symm u).val v.val = (χ (e.symm u) : k) • v.val at hu
     rw [hu, map_smul]
     have hc := hχ (e.symm u)
     rw [e.apply_symm_apply] at hc
     rw [hc]
-  obtain ⟨a, ha⟩ := (finrank_eq_one_iff_of_nonzero' v hv).mp hd ⟨ρ g v.val, hgv⟩
+  obtain ⟨a, ha⟩ := (finrank_eq_one_iff_of_ne_zero' v hv).mp hd ⟨ρ g v.val, hgv⟩
   have hav : a • v.val = ρ g v.val := congrArg Subtype.val ha
   have hv0 : v.val ≠ 0 := fun hz => hv (Subtype.ext hz)
   rw [besselCoefficient_eq_of_eigenvector ρ H χ hd v.val v.property hv0 g a hav.symm]

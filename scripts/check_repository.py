@@ -361,7 +361,7 @@ def violations(root: Path) -> list[str]:
             for dep in manifest.get('packages', []):
                 if dep['type'] == 'git' and not re.fullmatch('[0-9a-f]{40}', dep['rev']):
                     errors.append(f'{package}: dependency {dep["name"]} is not pinned to a commit')
-                if dep['name'] == 'mathlib' and dep['rev'] != '625d8914199bc567cca9b91f90e8e5afafa5ae51':
+                if dep['name'] == 'mathlib' and dep['rev'] != '58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf':
                     errors.append(f'{package}: Mathlib revision changed')
     closures = {}
 
@@ -430,7 +430,7 @@ def audit(root: Path, projects: dict) -> None:
     modules = sorted(module for path, _ in projects.values() for module in sources(path))
     selected = ', '.join('`' + name for name in sorted({m.split('.')[0] for m in modules}))
     body = '''
-public meta import Batteries.Tactic.Lint
+public meta import Batteries.Linter
 public meta import Lean.Elab.Command
 public meta import Lean.Util.CollectAxioms
 
@@ -440,7 +440,7 @@ open Lean Elab Command
 elab "#audit_repository" : command => do
   let env ← getEnv
   let prefixes : Array Name := #[MODULES]
-  let decls := (← liftCoreM Batteries.Tactic.Lint.getAllDecls).filter fun name =>
+  let decls := (← liftCoreM Batteries.Linter.getAllDecls).filter fun name =>
     match env.getModuleIdxFor? name with
     | some index => prefixes.any (·.isPrefixOf env.header.moduleNames[index]!)
     | none => false

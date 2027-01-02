@@ -110,7 +110,7 @@ theorem bessel_unique (π : Representation ℂ (GeneralLinear n F) V)
     exact (mem_vectors (gelfandGraev ψ) ψ W).mp hu u
   have hnorm : ℓ v = 1 := by
     have h := congrArg (fun f => f.val 1) hv
-    simpa only [modelMap_apply, map_one, Module.End.one_apply, hone] using h
+    simpa only [modelMap_apply, map_one, one_apply_eq_self, hone] using h
   exact (congrArg Subtype.val hv).symm.trans (bessel_eq_modelMap π ψ hψ ℓ ⟨v, heig⟩ hnorm).symm
 
 /-- Duality preserves the dimension of Whittaker vectors when the character is inverted. -/

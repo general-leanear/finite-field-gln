@@ -3,7 +3,7 @@ name: Lean CI
 on:
   push:
     branches: [main]
-    tags: [vinit]
+    tags: [vinit-lean-4.37.1]
   pull_request:
   workflow_dispatch:
 
@@ -20,7 +20,7 @@ jobs:
     timeout-minutes: 240
     env:
       LEAN_NUM_THREADS: 2
-      # Compile project and vendor sources; Mathlib uses its dedicated cache.
+      # Compile this project; prerequisites use checked public release caches.
       LAKE_NO_CACHE: 'true'
     outputs:
       publish-cache: ${{ steps.release.outputs.publish }}
@@ -65,7 +65,7 @@ jobs:
 
   publish-cache:
     needs: check
-    if: needs.check.outputs.publish-cache == 'true' && github.ref == 'refs/tags/vinit' && github.event_name != 'pull_request'
+    if: needs.check.outputs.publish-cache == 'true' && github.ref == 'refs/tags/vinit-lean-4.37.1' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:

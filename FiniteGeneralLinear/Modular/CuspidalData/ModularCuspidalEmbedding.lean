@@ -33,7 +33,7 @@ private theorem exists_modular_cuspidal_embedding_pos_same_universe
     [Representation.IsIrreducible ρ] :
     ∃ D : ModularCuspidalData F k n, D.Embeds ρ := by
   classical
-  induction n using Nat.strong_induction_on generalizing V with | h n ih =>
+  induction n using Nat.strong_induction_on generalizing V with | ind n ih =>
   by_cases hc : IsCuspidal ρ
   · obtain ⟨D, hD, _⟩ := ModularCuspidalData.exists_embedding_of_isCuspidal hn ρ hc
     exact ⟨D, hD⟩

@@ -43,7 +43,7 @@ theorem sum_induced_inductionDelta_of_averages
         inductionDelta (σ.comp p) v := by
     rw [← inductionDelta_translate]
     change inductionDelta (σ.comp p) (σ (p u.val) v) = _
-    rw [u.property, map_one, Module.End.one_apply]
+    rw [u.property, map_one, one_apply_eq_self]
   rw [sum_representation_eq_quotient_of_averages H p s hs
     (induced H (σ.comp p)) f b hzero hquot _ hv]
   rw [map_sum]

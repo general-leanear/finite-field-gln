@@ -118,20 +118,20 @@ theorem exists_basis_twoStepFlag_coordinates (I Q : Submodule E W) (hIQ : I ≤ 
       · change b.repr x (coords ⟨1, a⟩) = 0
         rw [hc₁ x a, hj]
         rw [map_zero]
-        exact Finsupp.zero_apply (a := a)
+        exact zero_apply (x := a)
       · change b.repr x (coords ⟨2, a⟩) = 0
         rw [hc₂ x a, hk]
         rw [map_zero]
-        exact Finsupp.zero_apply (a := a)
+        exact zero_apply (x := a)
     · intro hx
       constructor
       · apply bJ.repr.injective
         ext a
-        rw [map_zero, Finsupp.zero_apply]
+        rw [map_zero, zero_apply]
         exact (hc₁ x a).symm.trans (hx (coords ⟨1, a⟩) (by rw [hi 1 a]; decide))
       · apply bK.repr.injective
         ext a
-        rw [map_zero, Finsupp.zero_apply]
+        rw [map_zero, zero_apply]
         exact (hc₂ x a).symm.trans (hx (coords ⟨2, a⟩) (by rw [hi 2 a]; decide))
   · intro x
     rw [hQ]
@@ -148,11 +148,11 @@ theorem exists_basis_twoStepFlag_coordinates (I Q : Submodule E W) (hIQ : I ≤ 
       · change b.repr x (coords ⟨2, a⟩) = 0
         rw [hc₂ x a, hk]
         rw [map_zero]
-        exact Finsupp.zero_apply (a := a)
+        exact zero_apply (x := a)
     · intro hx
       apply bK.repr.injective
       ext a
-      rw [map_zero, Finsupp.zero_apply]
+      rw [map_zero, zero_apply]
       exact (hc₂ x a).symm.trans (hx (coords ⟨2, a⟩) (by rw [hi 2 a]; decide))
 
 end FiniteGeneralLinear

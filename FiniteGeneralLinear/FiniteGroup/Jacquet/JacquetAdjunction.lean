@@ -45,7 +45,7 @@ theorem averagingProjection_normal (ρ : Representation k P V)
       apply Finset.sum_congr rfl
       intro h _
       rw [MulAut.conjNormal_apply]
-      simp [← Module.End.mul_apply, ← map_mul, mul_assoc]
+      simp [← mul_apply_eq_comp, ← map_mul, mul_assoc]
 
 omit [CharZero k] in
 /-- The normalized averaging map, with codomain the fixed space. -/
@@ -79,7 +79,7 @@ theorem splitJacquet_action (φ : P →* L) (s : L →* P)
   have he : g = s (φ g) * u.val := by dsimp [u]; group
   change ρ g v.val = ρ (s (φ g)) v.val
   nth_rw 1 [he]
-  rw [map_mul, Module.End.mul_apply, hu]
+  rw [map_mul, mul_apply_eq_comp, hu]
 
 /-- Restriction of an intertwiner to the Jacquet space. -/
 def splitJacquetRestrict (φ : P →* L) (s : L →* P) (hs : ∀ l, φ (s l) = l)

@@ -20,7 +20,7 @@ def characterSpaceConjugation (ρ : Representation k G V) (H : Subgroup G)
       characterSpace (ρ.comp H.subtype) (χ.comp e.toMonoidHom) where
   toFun v := ⟨ρ g v.val, (mem_characterSpace _ _ _).mpr (fun h => by
     change ρ h.val (ρ g v.val) = (χ (e h) : k) • ρ g v.val
-    rw [← Module.End.mul_apply, ← map_mul, he, map_mul, Module.End.mul_apply]
+    rw [← mul_apply_eq_comp, ← map_mul, he, map_mul, mul_apply_eq_comp]
     have hv := (mem_characterSpace _ _ _).mp v.property (e h)
     change ρ (e h).val v.val = (χ (e h) : k) • v.val at hv
     rw [hv, map_smul])⟩
@@ -33,7 +33,7 @@ def characterSpaceConjugation (ρ : Representation k G V) (H : Subgroup G)
         _ = g⁻¹ * ((e.symm h).val * g) * g⁻¹ := by rw [hh]
         _ = g⁻¹ * (e.symm h).val := by group
     change ρ h.val (ρ g⁻¹ v.val) = (χ h : k) • ρ g⁻¹ v.val
-    rw [← Module.End.mul_apply, ← map_mul, hi, map_mul, Module.End.mul_apply]
+    rw [← mul_apply_eq_comp, ← map_mul, hi, map_mul, mul_apply_eq_comp]
     have hv := (mem_characterSpace _ _ _).mp v.property (e.symm h)
     change ρ (e.symm h).val v.val = (χ (e (e.symm h)) : k) • v.val at hv
     rw [e.apply_symm_apply] at hv
@@ -41,12 +41,12 @@ def characterSpaceConjugation (ρ : Representation k G V) (H : Subgroup G)
   left_inv v := by
     apply Subtype.ext
     change ρ g⁻¹ (ρ g v.val) = v.val
-    rw [← Module.End.mul_apply, ← map_mul, inv_mul_cancel, map_one]
+    rw [← mul_apply_eq_comp, ← map_mul, inv_mul_cancel, map_one]
     rfl
   right_inv v := by
     apply Subtype.ext
     change ρ g (ρ g⁻¹ v.val) = v.val
-    rw [← Module.End.mul_apply, ← map_mul, mul_inv_cancel, map_one]
+    rw [← mul_apply_eq_comp, ← map_mul, mul_inv_cancel, map_one]
     rfl
   map_add' v w := Subtype.ext (map_add (ρ g) v.val w.val)
   map_smul' a v := Subtype.ext ((ρ g).map_smul a v.val)

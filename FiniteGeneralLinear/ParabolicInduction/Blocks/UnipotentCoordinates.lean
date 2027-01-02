@@ -87,7 +87,7 @@ theorem unitriangular_matrix_det (f : D.UpperPositions → F) :
   have he : (1 + D.upperMatrix f).toSquareBlock D.index i = 1 := by
     ext x y
     have hxy : D.index x.val = D.index y.val := x.property.trans y.property.symm
-    simp [Matrix.toSquareBlock_def, upperMatrix, hxy,
+    simp [upperMatrix, hxy,
       Matrix.one_apply, Subtype.ext_iff]
   rw [he, Matrix.det_one]
 

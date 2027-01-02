@@ -72,9 +72,9 @@ def invariantInnerProduct [Finite G] [Module.Finite ℂ V]
         inner_self_nonneg (𝕜 := ℂ) (x := e (ρ g v)))).mp hz 1 (Finset.mem_univ 1)
     rw [inner_self_re_eq_norm, norm_eq_zero, inner_self_eq_zero] at h1
     apply e.injective
-    simpa only [map_one, Module.End.one_apply, map_zero] using h1
+    simpa only [map_one, one_apply_eq_self, map_zero] using h1
   · intro h v w
-    simp only [← Module.End.mul_apply, ← map_mul]
+    simp only [← mul_apply_eq_comp, ← map_mul]
     exact Equiv.sum_comp (Equiv.mulRight h)
       (fun g => inner ℂ (e (ρ g v)) (e (ρ g w)))
 

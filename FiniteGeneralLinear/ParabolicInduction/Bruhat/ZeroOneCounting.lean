@@ -28,8 +28,8 @@ theorem card_blocksFun_fiber (μ : Composition n) (t : ℕ) :
     Fintype.card {i : Fin μ.length // μ.blocksFun i = t} = μ.blocks.count t := by
   classical
   rw [Fintype.card_subtype]
-  convert Fin.card_filter_univ_eq_vector_get_eq_count t
-    (⟨μ.blocks, rfl⟩ : List.Vector ℕ μ.length) using 1 <;> rfl
+  exact (List.Vector.count_toList t
+    (⟨μ.blocks, rfl⟩ : List.Vector ℕ μ.length)).symm
 
 theorem sorted_blocks_perm (μ : Composition n) : (sorted μ).blocks.Perm μ.blocks :=
   List.mergeSort_perm _ _

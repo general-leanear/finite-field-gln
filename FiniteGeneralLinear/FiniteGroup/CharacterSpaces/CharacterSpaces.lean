@@ -142,7 +142,7 @@ theorem characterProjection_action (ρ : Representation k G V) (χ : Character k
   have he : ∀ x : G, (χ x : k)⁻¹ • ρ x (ρ g v) =
       (χ g : k) • ((χ (x * g) : k)⁻¹ • ρ (x * g) v) := by
     intro x
-    simp only [map_mul, Units.val_mul, Module.End.mul_apply, mul_inv_rev, smul_smul]
+    simp only [map_mul, Units.val_mul, mul_apply_eq_comp, mul_inv_rev, smul_smul]
     rw [← mul_assoc, mul_inv_cancel₀ (χ g).ne_zero, one_mul]
   rw [characterProjection_apply, characterProjection_apply]
   simp_rw [he]
